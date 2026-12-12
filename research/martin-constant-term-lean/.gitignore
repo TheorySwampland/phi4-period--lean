@@ -1,0 +1,4 @@
+/output/.lake/
+/draft/.cache/
+/work/.local/
+.DS_Store

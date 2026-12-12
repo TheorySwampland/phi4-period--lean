@@ -1,0 +1,28 @@
+#!/bin/zsh
+# Check one source file per lock acquisition. Run from the unit or output/.
+set -eu
+cd "${0:A:h:h}/output"
+if (( $# != 1 )); then
+  print -u2 'Usage: work/check Martin/Name.lean  (or ../work/verification/Audit.lean)'
+  exit 2
+fi
+src="$1"
+[[ -f "$src" && "$src" == *.lean ]] || exit 2
+args=(-DautoImplicit=false -DrelaxedAutoImplicit=false)
+case "$src" in
+  Martin/*.lean|ResearchAtlas/*.lean|Martin.lean)
+    obj=".lake/build/lib/lean/${src%.lean}.olean"
+    mkdir -p "${obj:h}"
+    args+=(-o "$obj");;
+  ../work/*.lean|../draft/*.lean) ;;
+  *) exit 2 ;;
+esac
+# Freeze the shared dependencies. The local package overrides already point at their oleans.
+export LEAN_PATH="$(/usr/bin/jq -r '[.packages | reverse | .[].dir + "/.lake/build/lib/lean"] | join(":")' .lake/package-overrides.json):$PWD/.lake/build/lib/lean"
+mkdir -p ../work/.local
+export TMPDIR="$PWD/../work/.local"
+# Only one request from this unit may enter the shared queue at a time.
+gate=../work/.local/waiting
+while ! mkdir "$gate" 2>/dev/null; do /bin/sleep 1; done
+trap 'rmdir "$gate"' EXIT
+/usr/bin/lockf -k /Users/Reiko/Project/Research/research-discussion/zoo/resource/ising.lock /usr/bin/nice -n 12 /usr/bin/env LEAN_NUM_THREADS=1 "$HOME/.elan/bin/lean" "${args[@]}" "$src"
