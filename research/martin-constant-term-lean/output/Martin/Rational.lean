@@ -19,12 +19,16 @@ namespace Martin
 
 variable {ι : Type*}
 
+section
+
+variable {K : Type*} [Field K] [CharZero K]
+
 /-- A common polynomial denominator and cleared numerators, with both
 pointwise control on a tail and exact cancellation on every subfamily. -/
-theorem clear_ratFunc (s : Finset ι) (P : ι → RatFunc ℚ) :
-    ∃ (d : Polynomial ℚ) (Q : ι → Polynomial ℚ), d ≠ 0 ∧
+theorem clear_ratFunc (s : Finset ι) (P : ι → RatFunc K) :
+    ∃ (d : Polynomial K) (Q : ι → Polynomial K), d ≠ 0 ∧
       (∀ᶠ n : ℕ in atTop, d.eval ↑n ≠ 0 ∧ ∀ i ∈ s,
-        (Q i).eval ↑n = d.eval ↑n * RatFunc.eval (RingHom.id ℚ) ↑n (P i)) ∧
+        (Q i).eval ↑n = d.eval ↑n * RatFunc.eval (RingHom.id K) ↑n (P i)) ∧
       (∀ t ⊆ s, (∑ i ∈ t, Q i) = 0 ↔ ∑ i ∈ t, P i = 0) := by
   let d := ∏ i ∈ s, (P i).denom
   let q (i : ι) := ∏ j ∈ s.erase i, (P j).denom
@@ -37,43 +41,45 @@ theorem clear_ratFunc (s : Finset ι) (P : ι → RatFunc ℚ) :
   refine ⟨d, Q, hd, ?_, ?_⟩
   · have htail : ∀ᶠ n : ℕ in atTop, d.eval ↑n ≠ 0 := by
       rw [← Nat.cofinite_eq_atTop]
-      exact (Nat.cast_injective (R := ℚ)).tendsto_cofinite.eventually
+      exact (Nat.cast_injective (R := K)).tendsto_cofinite.eventually
         (Polynomial.eventually_eval_ne_zero_cofinite hd)
     filter_upwards [htail] with n hn
     refine ⟨hn, fun i hi => ?_⟩
-    have hden : (P i).denom.eval (n : ℚ) ≠ 0 := by
+    have hden : (P i).denom.eval (n : K) ≠ 0 := by
       intro hz
       apply hn
       rw [← hprod i hi, Polynomial.eval_mul, hz, mul_zero]
     rw [RatFunc.eval, Polynomial.eval₂_id, Polynomial.eval₂_id, ← mul_div_assoc,
       eq_div_iff hden, ← Polynomial.eval_mul, ← Polynomial.eval_mul, hcross i hi]
   · intro t ht
-    have hmap : algebraMap (Polynomial ℚ) (RatFunc ℚ) (∑ i ∈ t, Q i) =
-        algebraMap (Polynomial ℚ) (RatFunc ℚ) d * ∑ i ∈ t, P i := by
+    have hmap : algebraMap (Polynomial K) (RatFunc K) (∑ i ∈ t, Q i) =
+        algebraMap (Polynomial K) (RatFunc K) d * ∑ i ∈ t, P i := by
       rw [map_sum, Finset.mul_sum]
       refine Finset.sum_congr rfl fun i hi => ?_
       rw [← RatFunc.num_div_denom (P i), ← mul_div_assoc,
         eq_div_iff (RatFunc.algebraMap_ne_zero (P i).denom_ne_zero),
         ← map_mul, ← map_mul, hcross i (ht hi)]
-    rw [← map_eq_zero_iff _ (RatFunc.algebraMap_injective ℚ), hmap,
+    rw [← map_eq_zero_iff _ (RatFunc.algebraMap_injective K), hmap,
       mul_eq_zero_iff_left (RatFunc.algebraMap_ne_zero hd)]
 
 /-- Clearing denominators preserves all subfamily relations at once, for
-arbitrary rational-valued sequences, and preserves coefficient identities. -/
-theorem clear_ratFunc_relation (s : Finset ι) (P : ι → RatFunc ℚ) (A : ι → ℕ → ℚ) :
-    ∃ Q : ι → Polynomial ℚ,
+arbitrary sequences valued in the coefficient field, and preserves coefficient identities. -/
+theorem clear_ratFunc_relation (s : Finset ι) (P : ι → RatFunc K) (A : ι → ℕ → K) :
+    ∃ Q : ι → Polynomial K,
       (∀ᶠ n : ℕ in atTop, ∀ t ⊆ s, (∑ i ∈ t, (Q i).eval ↑n * A i n) = 0 ↔
-        ∑ i ∈ t, RatFunc.eval (RingHom.id ℚ) ↑n (P i) * A i n = 0) ∧
+        ∑ i ∈ t, RatFunc.eval (RingHom.id K) ↑n (P i) * A i n = 0) ∧
       (∀ t ⊆ s, (∑ i ∈ t, Q i) = 0 ↔ ∑ i ∈ t, P i = 0) := by
   obtain ⟨d, Q, _, heval, hsum⟩ := clear_ratFunc s P
   refine ⟨Q, ?_, hsum⟩
   filter_upwards [heval] with n hn t ht
   have h : (∑ i ∈ t, (Q i).eval ↑n * A i n) =
-      d.eval ↑n * ∑ i ∈ t, RatFunc.eval (RingHom.id ℚ) ↑n (P i) * A i n := by
+      d.eval ↑n * ∑ i ∈ t, RatFunc.eval (RingHom.id K) ↑n (P i) * A i n := by
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun i hi => ?_
     rw [hn.2 i (ht hi), mul_assoc]
   rw [h, mul_eq_zero_iff_left hn.1]
+
+end
 
 /-- The algebraic grouping theorem with unrestricted rational function
 weights. Regularity at zero is unnecessary for this tail statement. -/

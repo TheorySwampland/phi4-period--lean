@@ -15,6 +15,6 @@ leanOptions.relaxedAutoImplicit = false
 
 [[lean_lib]]
 name = "Martin"
-globs = ["Martin.+"]
+globs = ["Martin.*"]
 leanOptions.autoImplicit = false
 leanOptions.relaxedAutoImplicit = false
