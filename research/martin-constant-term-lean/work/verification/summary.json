@@ -1,0 +1,23 @@
+{
+  "lean": "4.37.0-rc1",
+  "lean_commit": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+  "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "evidence": "Incremental Lean elaboration and independent import. No Comparator verdict.",
+  "module_count": 68,
+  "local_source_lines_including_comments_and_imports": 6377,
+  "original_atlas_definition_lines": 80,
+  "checked_declarations": 314,
+  "local_public_theorems": 234,
+  "selected_types": 35,
+  "axiom_counts": {
+    "none": 12,
+    "propext": 2,
+    "propext, Classical.choice, Quot.sound": 298,
+    "propext, Quot.sound": 2
+  },
+  "public_theorem_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

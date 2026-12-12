@@ -1,0 +1,1744 @@
+"4.37.0-rc1"
+"0b77e12952ad39077d80d8bd6b66d601f225c321"
+Martin.Laurent : Type u_1 → Type u_1
+'Martin.Laurent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.ct : {σ : Type u_1} → Martin.Laurent σ → ℚ
+'Martin.ct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.moments : {σ : Type u_1} → Martin.Laurent σ → ℕ → ℚ
+'Martin.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.moments_zero : ∀ {σ : Type u_1} (f : Martin.Laurent σ), Martin.moments f 0 = 1
+'Martin.moments_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.axis : {D : Type u_1} → D → D → ℤ
+'Martin.Saddle.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.Rich : {A : Type u_1} → {D : Type u_2} → (A → D → ℤ) → Prop
+'Martin.Saddle.Rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.Small : {A : Type u_1} → {D : Type u_2} → (A → D → ℤ) → Prop
+'Martin.Saddle.Small' does not depend on any axioms
+@Martin.Saddle.dot : {D : Type u_1} → [Fintype D] → (D → ℝ) → (D → ℤ) → ℝ
+'Martin.Saddle.dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.dot_axis : ∀ {D : Type u_1} [inst : Fintype D] (x : D → ℝ) (i : D),
+  Martin.Saddle.dot x (Martin.Saddle.axis i) = x i
+'Martin.Saddle.dot_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.dot_zero : ∀ {D : Type u_1} [inst : Fintype D] (x : D → ℝ), Martin.Saddle.dot x 0 = 0
+'Martin.Saddle.dot_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.dot_add : ∀ {D : Type u_1} [inst : Fintype D] (x : D → ℝ) (u v : D → ℤ),
+  Martin.Saddle.dot x (u + v) = Martin.Saddle.dot x u + Martin.Saddle.dot x v
+'Martin.Saddle.dot_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.dot_neg : ∀ {D : Type u_1} [inst : Fintype D] (x : D → ℝ) (u : D → ℤ),
+  Martin.Saddle.dot x (-u) = -Martin.Saddle.dot x u
+'Martin.Saddle.dot_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.radius : {D : Type u_1} → [Fintype D] → (D → ℤ) → ℕ
+'Martin.Saddle.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.coord_le : ∀ {D : Type u_1} [inst : Fintype D] (j : D → ℤ) (i : D), (j i).natAbs ≤ Martin.Saddle.radius j
+'Martin.Saddle.coord_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin.Saddle.grid : (D : Type u_1) → [Fintype D] → ℕ → Finset (D → ℤ)
+'Martin.Saddle.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.mem_grid : ∀ {D : Type u_1} [inst : Fintype D] {j : D → ℤ} {n : ℕ},
+  j ∈ Martin.Saddle.grid D n ↔ Martin.Saddle.radius j ≤ n
+'Martin.Saddle.mem_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin.Saddle.card_grid : ∀ (D : Type u_1) [inst : Fintype D] (n : ℕ),
+  (Martin.Saddle.grid D n).card = (2 * n + 1) ^ Fintype.card D
+'Martin.Saddle.card_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.angle : {D : Type u_1} → ℕ → (D → ℤ) → D → ℝ
+'Martin.Saddle.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.poly : {A : Type u_1} → {D : Type u_2} → [Fintype A] → (A → D → ℤ) → Martin.Laurent D
+'Martin.Saddle.poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.value : {A : Type u_1} → {D : Type u_2} → [Fintype D] → [Fintype A] → (A → D → ℤ) → (D → ℝ) → ℝ
+'Martin.Saddle.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.weight : {A : Type u_1} → {D : Type u_2} → [Fintype D] → [Fintype A] → (A → D → ℤ) → (D → ℝ) → A → ℝ
+'Martin.Saddle.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.Centered : {A : Type u_1} → {D : Type u_2} → [Fintype A] → (A → D → ℤ) → (A → ℝ) → Prop
+'Martin.Saddle.Centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.wave : {A : Type u_1} → {D : Type u_2} → [Fintype D] → [Fintype A] → (A → D → ℤ) → (A → ℝ) → (D → ℝ) → ℂ
+'Martin.Saddle.wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.mode : {A : Type u_1} →
+  {D : Type u_2} → [Fintype D] → [Fintype A] → (A → D → ℤ) → (A → ℝ) → ℕ → (D → ℤ) → ℝ
+'Martin.Saddle.mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin.Saddle.Scale : (ℕ → ℚ) → ℝ → ℕ → Prop
+'Martin.Saddle.Scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsShore : {V : Type u_1} → {E : Type u_2} → Graph V E → Set V → Prop
+'ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsShore' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion : {V : Type u_1} →
+  {E : Type u_2} → [Finite V] → [Finite E] → Graph V E → Prop
+'ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsSpanningTree : {V : Type u_1} →
+  {E : Type u_2} → [Finite V] → Graph V E → Finset E → Prop
+'ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsSpanningTree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0025MartinSequenceCompleteness.symanzik : {V : Type u_1} →
+  {E : Type u_2} → [Finite V] → [Fintype E] → Graph V E → (E → ℝ) → ℝ
+'ResearchAtlas.Atlas0025MartinSequenceCompleteness.symanzik' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResearchAtlas.Atlas0025MartinSequenceCompleteness.period : {V : Type u_1} →
+  {E : Type u_2} → [Finite V] → [Fintype E] → (H : Graph V E) → ↑H.edgeSet → ℝ
+'ResearchAtlas.Atlas0025MartinSequenceCompleteness.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ResearchAtlas.Atlas0025MartinSequenceCompleteness.parallelCopies : {V : Type u_1} →
+  {E : Type u_2} → Graph V E → (r : ℕ) → Graph V (E × Fin r)
+'ResearchAtlas.Atlas0025MartinSequenceCompleteness.parallelCopies' does not depend on any axioms
+@ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm : {V : Type u_1} →
+  {E : Type u_2} → [Finite V] → [Finite E] → Graph V E → ℕ → ℕ
+'ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Martin.Tree : {V : Type u_1} → {E : Type u_2} → [Finite V] → Graph V E → Type u_2
+'Martin.Tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Occ : {V : Type u_1} →
+  {E : Type u_2} → [inst : Finite V] → {H : Graph V E} → {n : ℕ} → (Fin n → Martin.Tree H) → E → Type
+'Martin.Occ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Balanced : {V : Type u_1} →
+  {E : Type u_2} → [inst : Finite V] → {H : Graph V E} → {r : ℕ} → (Fin (2 * r) → Martin.Tree H) → Prop
+'Martin.Balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.tupleCount : {V : Type u_1} → {E : Type u_2} → [Finite V] → Graph V E → ℕ → ℕ
+'Martin.tupleCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Ordered : {V : Type u_1} →
+  {E : Type u_2} →
+    [inst : Finite V] →
+      {H : Graph V E} →
+        {r : ℕ} →
+          (Fin (2 * r) → Martin.Tree (ResearchAtlas.Atlas0025MartinSequenceCompleteness.parallelCopies H r)) → Prop
+'Martin.Ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.orderedCount : {V : Type u_1} → {E : Type u_2} → [Finite V] → Graph V E → ℕ → ℕ
+'Martin.orderedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.edgeVector : {V : Type u_1} → {E : Type u_2} → Graph V E → E → ℤ
+'Martin.edgeVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.treeVector : {V : Type u_1} → {E : Type u_2} → [inst : Finite V] → {H : Graph V E} → Martin.Tree H → E → ℤ
+'Martin.treeVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.psi : {V : Type u_1} → {E : Type u_2} → [Finite V] → [Finite E] → Graph V E → Martin.Laurent E
+'Martin.psi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.phi : {V : Type u_1} → {E : Type u_2} → [Finite V] → [Finite E] → Graph V E → Martin.Laurent E
+'Martin.phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.tupleExponent : {V : Type u_1} →
+  {E : Type u_2} → [inst : Finite V] → {H : Graph V E} → {r : ℕ} → (Fin (2 * r) → Martin.Tree H) → E → ℤ
+'Martin.tupleExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.psi_eq_sum : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Fintype E] (H : Graph V E),
+  Martin.psi H = ∑ T, AddMonoidAlgebra.single (Martin.edgeVector H - Martin.treeVector T) 1
+'Martin.psi_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.phi_pow : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Fintype E] (H : Graph V E) (r : ℕ),
+  Martin.phi H ^ r = ∑ T, AddMonoidAlgebra.single (Martin.tupleExponent T) 1
+'Martin.phi_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.tupleExponent_apply : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] {H : Graph V E} {r : ℕ}
+  (T : Fin (2 * r) → Martin.Tree H) {e : E},
+  e ∈ H.edgeSet → Martin.tupleExponent T e = ↑r - ↑(Nat.card (Martin.Occ T e))
+'Martin.tupleExponent_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.tupleExponent_of_notMem : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] {H : Graph V E} {r : ℕ}
+  (T : Fin (2 * r) → Martin.Tree H) {e : E}, e ∉ H.edgeSet → Martin.tupleExponent T e = 0
+'Martin.tupleExponent_of_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.tupleExponent_eq_zero_iff : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] {H : Graph V E} {r : ℕ}
+  (T : Fin (2 * r) → Martin.Tree H), Martin.tupleExponent T = 0 ↔ Martin.Balanced T
+'Martin.tupleExponent_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.moments_phi : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (H : Graph V E) (r : ℕ),
+  Martin.moments (Martin.phi H) r = ↑(Martin.tupleCount H r)
+'Martin.moments_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.FreeEdge : {V : Type u_1} → {E : Type u_2} → (H : Graph V E) → ↑H.edgeSet → Type u_2
+'Martin.FreeEdge' does not depend on any axioms
+@Martin.card_freeEdge : ∀ {V : Type u_1} {E : Type u_2} (H : Graph V E) (e₀ : ↑H.edgeSet),
+  Nat.card (Martin.FreeEdge H e₀) = H.edgeSet.ncard - 1
+'Martin.card_freeEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.restrictExponent : {V : Type u_1} →
+  {E : Type u_2} → (H : Graph V E) → (e₀ : ↑H.edgeSet) → (E → ℤ) →+ Martin.FreeEdge H e₀ → ℤ
+'Martin.restrictExponent' depends on axioms: [propext, Quot.sound]
+@Martin.chartHom : {V : Type u_1} →
+  {E : Type u_2} → (H : Graph V E) → (e₀ : ↑H.edgeSet) → Martin.Laurent E →+* Martin.Laurent (Martin.FreeEdge H e₀)
+'Martin.chartHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.chartHom_single : ∀ {V : Type u_1} {E : Type u_2} (H : Graph V E) (e₀ : ↑H.edgeSet) (v : E → ℤ) (a : ℚ),
+  (Martin.chartHom H e₀) (AddMonoidAlgebra.single v a) = AddMonoidAlgebra.single ((Martin.restrictExponent H e₀) v) a
+'Martin.chartHom_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.phiChart : {V : Type u_1} →
+  {E : Type u_2} → [Finite V] → [Finite E] → (H : Graph V E) → (e₀ : ↑H.edgeSet) → Martin.Laurent (Martin.FreeEdge H e₀)
+'Martin.phiChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.tupleExponent_sum : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Fintype E] {H : Graph V E}
+  {r : ℕ} (T : Fin (2 * r) → Martin.Tree H),
+  ∑ e, Martin.tupleExponent T e = ↑r * (↑H.edgeSet.ncard - 2 * ↑(H.vertexSet.ncard - 1))
+'Martin.tupleExponent_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.restrictExponent_eq_zero_iff : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [Finite E] {H : Graph V E}
+  (e₀ : ↑H.edgeSet),
+  H.edgeSet.ncard = 2 * (H.vertexSet.ncard - 1) →
+    ∀ {r : ℕ} (T : Fin (2 * r) → Martin.Tree H),
+      (Martin.restrictExponent H e₀) (Martin.tupleExponent T) = 0 ↔ Martin.tupleExponent T = 0
+'Martin.restrictExponent_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.moments_phiChart : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (H : Graph V E)
+  (e₀ : ↑H.edgeSet),
+  H.edgeSet.ncard = 2 * (H.vertexSet.ncard - 1) →
+    ∀ (r : ℕ), Martin.moments (Martin.phiChart H e₀) r = Martin.moments (Martin.phi H) r
+'Martin.moments_phiChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.torusEval : {E : Type u_1} → [Fintype E] → (x : E → ℝ) → (∀ (e : E), x e ≠ 0) → Martin.Laurent E →+* ℝ
+'Martin.torusEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.torusEval_single : ∀ {E : Type u_1} [inst : Fintype E] (x : E → ℝ) (hx : ∀ (e : E), x e ≠ 0) (v : E → ℤ)
+  (a : ℚ), (Martin.torusEval x hx) (AddMonoidAlgebra.single v a) = ↑a * ∏ e, x e ^ v e
+'Martin.torusEval_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.chartParameter : {V : Type u_1} →
+  {E : Type u_2} → (H : Graph V E) → (e₀ : ↑H.edgeSet) → (Martin.FreeEdge H e₀ → ℝ) → E → ℝ
+'Martin.chartParameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.chartParameter_ne : ∀ {V : Type u_1} {E : Type u_2} (H : Graph V E) (e₀ : ↑H.edgeSet)
+  (x : Martin.FreeEdge H e₀ → ℝ),
+  (∀ (e : Martin.FreeEdge H e₀), x e ≠ 0) → ∀ (e : E), Martin.chartParameter H e₀ x e ≠ 0
+'Martin.chartParameter_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.chartParameter_prod : ∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] (H : Graph V E) (e₀ : ↑H.edgeSet)
+  (x : Martin.FreeEdge H e₀ → ℝ), ∏ e ∈ H.edgeSet.toFinset, Martin.chartParameter H e₀ x e = ∏ e, x e
+'Martin.chartParameter_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.torusEval_chartHom : ∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] (H : Graph V E) (e₀ : ↑H.edgeSet)
+  (x : Martin.FreeEdge H e₀ → ℝ) (hx : ∀ (e : Martin.FreeEdge H e₀), x e ≠ 0) (f : Martin.Laurent E),
+  (Martin.torusEval x hx) ((Martin.chartHom H e₀) f) =
+    (Martin.torusEval (Martin.chartParameter H e₀ x) (Martin.chartParameter_ne H e₀ x hx)) f
+'Martin.torusEval_chartHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.torusEval_psi : ∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : Finite V] (H : Graph V E)
+  (x : E → ℝ) (hx : ∀ (e : E), x e ≠ 0),
+  (Martin.torusEval x hx) (Martin.psi H) = ResearchAtlas.Atlas0025MartinSequenceCompleteness.symanzik H x
+'Martin.torusEval_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.torusEval_phi : ∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : Finite V] (H : Graph V E)
+  (x : E → ℝ) (hx : ∀ (e : E), x e ≠ 0),
+  (Martin.torusEval x hx) (Martin.phi H) =
+    ResearchAtlas.Atlas0025MartinSequenceCompleteness.symanzik H x ^ 2 / ∏ e ∈ H.edgeSet.toFinset, x e
+'Martin.torusEval_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.torusEval_phiChart : ∀ {V : Type u_1} {E : Type u_2} [inst : Fintype E] [inst_1 : Finite V] (H : Graph V E)
+  (e₀ : ↑H.edgeSet) (x : Martin.FreeEdge H e₀ → ℝ) (hx : ∀ (e : Martin.FreeEdge H e₀), x e ≠ 0),
+  (Martin.torusEval x hx) (Martin.phiChart H e₀) =
+    ResearchAtlas.Atlas0025MartinSequenceCompleteness.symanzik H (Martin.chartParameter H e₀ x) ^ 2 / ∏ e, x e
+'Martin.torusEval_phiChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin.PrimeIndex : Type
+'Martin.PrimeIndex' depends on axioms: [propext]
+Martin.primeFact : ∀ (p : Martin.PrimeIndex), Fact (Nat.Prime ↑p)
+'Martin.primeFact' depends on axioms: [propext]
+Martin.eventually_prime_gt : ∀ (n : ℕ), ∀ᶠ (p : Martin.PrimeIndex) in Filter.atTop, n < ↑p
+'Martin.eventually_prime_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin.regularAt : Martin.PrimeIndex → Subring ℚ
+'Martin.regularAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin.residue : (p : Martin.PrimeIndex) → ↥(Martin.regularAt p) →+* ZMod ↑p
+'Martin.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin.eventually_regular : ∀ (a : ℚ), ∀ᶠ (p : Martin.PrimeIndex) in Filter.atTop, a ∈ Martin.regularAt p
+'Martin.eventually_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin.Agree : Martin.PrimeIndex → ℚ → ℚ → Prop
+'Martin.Agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Agree.refl : ∀ {p : Martin.PrimeIndex} {a : ℚ}, a ∈ Martin.regularAt p → Martin.Agree p a a
+'Martin.Agree.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin.Agree.zero : ∀ (p : Martin.PrimeIndex), Martin.Agree p 0 0
+'Martin.Agree.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin.Agree.one : ∀ (p : Martin.PrimeIndex), Martin.Agree p 1 1
+'Martin.Agree.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Agree.add : ∀ {p : Martin.PrimeIndex} {a b c d : ℚ},
+  Martin.Agree p a b → Martin.Agree p c d → Martin.Agree p (a + c) (b + d)
+'Martin.Agree.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Agree.mul : ∀ {p : Martin.PrimeIndex} {a b c d : ℚ},
+  Martin.Agree p a b → Martin.Agree p c d → Martin.Agree p (a * c) (b * d)
+'Martin.Agree.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Agree.pow : ∀ {p : Martin.PrimeIndex} {a b : ℚ}, Martin.Agree p a b → ∀ (n : ℕ), Martin.Agree p (a ^ n) (b ^ n)
+'Martin.Agree.pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Agree.sum : ∀ {p : Martin.PrimeIndex} {ι : Type u_1} {s : Finset ι} {f g : ι → ℚ},
+  (∀ i ∈ s, Martin.Agree p (f i) (g i)) → Martin.Agree p (∑ i ∈ s, f i) (∑ i ∈ s, g i)
+'Martin.Agree.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Agree.nat : ∀ {p : Martin.PrimeIndex} {m n : ℕ}, ↑m = ↑n → Martin.Agree p ↑m ↑n
+'Martin.Agree.nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin.Agree.shift : ∀ (p : Martin.PrimeIndex) (r m : ℕ), Martin.Agree p ↑(r + ↑p * m) ↑r
+'Martin.Agree.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Agree.factorial_zero : ∀ {p : Martin.PrimeIndex} {n : ℕ}, ↑p ≤ n → Martin.Agree p (↑n.factorial) 0
+'Martin.Agree.factorial_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.eq_zero_of_agree : ∀ {a : ℚ}, (∀ᶠ (p : Martin.PrimeIndex) in Filter.atTop, Martin.Agree p 0 a) → a = 0
+'Martin.eq_zero_of_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin.eventually_eval : ∀ (P : Polynomial ℚ) (r m : ℕ),
+  ∀ᶠ (p : Martin.PrimeIndex) in Filter.atTop,
+    Martin.Agree p (Polynomial.eval (↑(r + ↑p * m)) P) (Polynomial.eval (↑r) P)
+'Martin.eventually_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.eventually_isolated : ∀ {σ : Type u_1} (f : Martin.Laurent σ),
+  ∀ᶠ (p : Martin.PrimeIndex) in Filter.atTop, ∀ (v : σ → ℤ), v ≠ 0 → f.coeff (-(↑p • v)) = 0
+'Martin.eventually_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.coeff_mul_pow_prime : ∀ {σ : Type u_1} (p : Martin.PrimeIndex) (A B : AddMonoidAlgebra (ZMod ↑p) (σ → ℤ)),
+  (∀ (v : σ → ℤ), v ≠ 0 → A.coeff (-(↑p • v)) = 0) → (A * B ^ ↑p).coeff 0 = A.coeff 0 * B.coeff 0
+'Martin.coeff_mul_pow_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.mixed_lucas : ∀ {σ : Type u_1} (f g : Martin.Laurent σ),
+  ∀ᶠ (p : Martin.PrimeIndex) in Filter.atTop, Martin.Agree p (Martin.ct (f * g ^ ↑p)) (Martin.ct f * Martin.ct g)
+'Martin.mixed_lucas' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.shifted_lucas : ∀ {σ : Type u_1} (f b : Martin.Laurent σ) (k r m : ℕ),
+  k ≤ r →
+    ∀ᶠ (p : Martin.PrimeIndex) in Filter.atTop,
+      Martin.Agree p (Martin.ct (b * f ^ (r + ↑p * m - k))) (Martin.ct (b * f ^ (r - k)) * Martin.moments f m)
+'Martin.shifted_lucas' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.moments_lucas : ∀ {σ : Type u_1} (f : Martin.Laurent σ) (r m : ℕ),
+  ∀ᶠ (p : Martin.PrimeIndex) in Filter.atTop,
+    Martin.Agree p (Martin.moments f (r + ↑p * m)) (Martin.moments f r * Martin.moments f m)
+'Martin.moments_lucas' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.tupleExponent_bound : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] {H : Graph V E} {r : ℕ}
+  (T : Fin (2 * r) → Martin.Tree H) (e : E), (Martin.tupleExponent T e).natAbs ≤ r
+'Martin.tupleExponent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.phi_pow_coeff_bound : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (H : Graph V E)
+  (r : ℕ) (u : E → ℤ), (Martin.phi H ^ r).coeff u ≠ 0 → ∀ (e : E), (u e).natAbs ≤ r
+'Martin.phi_pow_coeff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.tupleCount_lucas : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [Finite E] (H : Graph V E) (p : ℕ),
+  Nat.Prime p →
+    ∀ r < p, ∀ (m : ℕ), Martin.tupleCount H (r + p * m) ≡ Martin.tupleCount H r * Martin.tupleCount H m [MOD p]
+'Martin.tupleCount_lucas' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.tupleCount_digits : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [Finite E] (H : Graph V E) (p : ℕ),
+  Nat.Prime p → ∀ (n : ℕ), Martin.tupleCount H n ≡ (List.map (Martin.tupleCount H) (p.digits n)).prod [MOD p]
+'Martin.tupleCount_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.value_eq_torusEval : ∀ {A : Type u_1} {D : Type u_2} [inst : Fintype A] [inst_1 : Fintype D]
+  (s : A → D → ℤ) (x : D → ℝ),
+  Martin.Saddle.value s x =
+    (Martin.torusEval (fun i => Real.exp (x i)) fun i => LT.lt.ne' (Real.exp_pos (x i))) (Martin.Saddle.poly s)
+'Martin.Saddle.value_eq_torusEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.steps : {V : Type u_1} →
+  {E : Type u_2} →
+    [inst : Finite V] → (H : Graph V E) → (e : ↑H.edgeSet) → (Fin (2 * 1) → Martin.Tree H) → Martin.FreeEdge H e → ℤ
+'Martin.Saddle.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.small_steps : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] (H : Graph V E) (e : ↑H.edgeSet),
+  Martin.Saddle.Small (Martin.Saddle.steps H e)
+'Martin.Saddle.small_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.poly_steps : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Fintype E] (H : Graph V E)
+  (e : ↑H.edgeSet), Martin.Saddle.poly (Martin.Saddle.steps H e) = Martin.phiChart H e
+'Martin.Saddle.poly_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.value_steps : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Fintype E] (H : Graph V E)
+  (e : ↑H.edgeSet) (x : Martin.FreeEdge H e → ℝ),
+  Martin.Saddle.value (Martin.Saddle.steps H e) x =
+    (Martin.torusEval (fun i => Real.exp (x i)) fun i => LT.lt.ne' (Real.exp_pos (x i))) (Martin.phiChart H e)
+'Martin.Saddle.value_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.value_steps_symanzik : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Fintype E]
+  (H : Graph V E) (e : ↑H.edgeSet) (x : Martin.FreeEdge H e → ℝ),
+  Martin.Saddle.value (Martin.Saddle.steps H e) x =
+    ResearchAtlas.Atlas0025MartinSequenceCompleteness.symanzik H (Martin.chartParameter H e fun i => Real.exp (x i)) ^
+        2 /
+      ∏ i, Real.exp (x i)
+'Martin.Saddle.value_steps_symanzik' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.degree_sum : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [Finite E] (G : Graph V E),
+  ∀ S ⊆ G.vertexSet,
+    ∑ z ∈ (Set.toFinite S).toFinset, ((Graph.incidenceSet z).ncard + (Graph.loopSet z).ncard) =
+      2 * (G.induce S).edgeSet.ncard + (G.edgeCut S).ncard
+'Martin.degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.degree_cut : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ S ⊆ G.vertexSet, 2 * (G.induce S).edgeSet.ncard + (G.edgeCut S).ncard = 4 * S.ncard
+'Martin.degree_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.vertex_deletion : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet), (G.deleteVerts {↑v}).vertexSet.ncard = G.vertexSet.ncard - 1
+'Martin.vertex_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.edge_deletion : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet), (G.deleteVerts {↑v}).edgeSet.ncard = 2 * (G.vertexSet.ncard - 2)
+'Martin.edge_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.sparse_deletion : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (S : Set V),
+      S.Nonempty →
+        S ⊆ (G.deleteVerts {↑v}).vertexSet → ((G.deleteVerts {↑v}).induce S).edgeSet.ncard ≤ 2 * (S.ncard - 1)
+'Martin.sparse_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.partition_two : ∀ {E : Type u_1} [inst : DecidableEq E] (s : Finset E) (f : Finset E → ℕ),
+  Monotone f →
+    (∀ (a b : Finset E), f (a ∪ b) + f (a ∩ b) ≤ f a + f b) →
+      (∀ a ⊆ s, a.card ≤ 2 * f a) → ∃ a b, Disjoint a b ∧ a ∪ b = s ∧ a.card ≤ f a ∧ b.card ≤ f b
+'Martin.partition_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.potential : {V : Type u_1} → {E : Type u_2} → (H : Graph V E) → Finset E → Submodule ℚ (↑H.vertexSet → ℚ)
+'Martin.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.edgeRank : {V : Type u_1} → {E : Type u_2} → Graph V E → Finset E → ℕ
+'Martin.edgeRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.potential_antitone : ∀ {V : Type u_1} {E : Type u_2} (H : Graph V E), Antitone (Martin.potential H)
+'Martin.potential_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.potential_union : ∀ {V : Type u_1} {E : Type u_2} (H : Graph V E) [inst : DecidableEq E] (a b : Finset E),
+  Martin.potential H (a ∪ b) = Martin.potential H a ⊓ Martin.potential H b
+'Martin.potential_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.finrank_potential_le : ∀ {V : Type u_1} {E : Type u_2} (H : Graph V E) [Finite V] (s : Finset E),
+  Module.finrank ℚ ↥(Martin.potential H s) ≤ H.vertexSet.ncard
+'Martin.finrank_potential_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.edgeRank_mono : ∀ {V : Type u_1} {E : Type u_2} (H : Graph V E) [Finite V], Monotone (Martin.edgeRank H)
+'Martin.edgeRank_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.edgeRank_submodular : ∀ {V : Type u_1} {E : Type u_2} (H : Graph V E) [Finite V] [inst : DecidableEq E]
+  (a b : Finset E), Martin.edgeRank H (a ∪ b) + Martin.edgeRank H (a ∩ b) ≤ Martin.edgeRank H a + Martin.edgeRank H b
+'Martin.edgeRank_submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.edgeRank_le : ∀ {V : Type u_1} {E : Type u_2} (H : Graph V E) [Finite V],
+  H.vertexSet.Nonempty → ∀ (s : Finset E), Martin.edgeRank H s ≤ H.vertexSet.ncard - 1
+'Martin.edgeRank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.hits_cuts_of_full_rank : ∀ {V : Type u_1} {E : Type u_2} (H : Graph V E) [Finite V] (s : Finset E),
+  Martin.edgeRank H s + 1 = H.vertexSet.ncard →
+    ∀ (S : Set V), ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsShore H S → ∃ e ∈ s, e ∈ H.edgeCut S
+'Martin.hits_cuts_of_full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.card_le_twice_edgeRank : ∀ {V : Type u_1} {E : Type u_2} [Finite V] [Finite E] (H : Graph V E),
+  (∀ (S : Set V), S.Nonempty → S ⊆ H.vertexSet → (H.induce S).edgeSet.ncard ≤ 2 * (S.ncard - 1)) →
+    ∀ (s : Finset E), ↑s ⊆ H.edgeSet → s.card ≤ 2 * Martin.edgeRank H s
+'Martin.card_le_twice_edgeRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.exists_complementary_trees : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [Finite E] (H : Graph V E),
+  H.vertexSet.Nonempty →
+    H.edgeSet.ncard = 2 * (H.vertexSet.ncard - 1) →
+      (∀ (S : Set V), S.Nonempty → S ⊆ H.vertexSet → (H.induce S).edgeSet.ncard ≤ 2 * (S.ncard - 1)) →
+        ∃ A B, Disjoint ↑A ↑B ∧ ↑(↑A ∪ ↑B) = H.edgeSet
+'Martin.exists_complementary_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.complementary_trees_deletion : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E]
+  (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet), ∃ A B, Disjoint ↑A ↑B ∧ ↑(↑A ∪ ↑B) = (G.deleteVerts {↑v}).edgeSet
+'Martin.complementary_trees_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.replace : {V : Type u_1} → {E : Type u_2} → Graph V E → E → E → Graph V E
+'Martin.Saddle.replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.replace_vertexSet : ∀ {V : Type u_1} {E : Type u_2} (H : Graph V E) (a b : E),
+  (Martin.Saddle.replace H a b).vertexSet = H.vertexSet
+'Martin.Saddle.replace_vertexSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.replace_isLink : ∀ {V : Type u_1} {E : Type u_2} (H : Graph V E) (a b e : E) (x y : V),
+  (Martin.Saddle.replace H a b).IsLink e x y ↔ H.IsLink (if e = b then a else e) x y
+'Martin.Saddle.replace_isLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.mem_replace_iff : ∀ {V : Type u_1} {E : Type u_2} (H : Graph V E) (a b e : E),
+  e ∈ (Martin.Saddle.replace H a b).edgeSet ↔ (if e = b then a else e) ∈ H.edgeSet
+'Martin.Saddle.mem_replace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.replace_edgeSet : ∀ {V : Type u_1} {E : Type u_2} (H : Graph V E) (a b : E),
+  a ∈ H.edgeSet → b ∈ H.edgeSet → (Martin.Saddle.replace H a b).edgeSet = H.edgeSet
+'Martin.Saddle.replace_edgeSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.mem_replace_induce_iff : ∀ {V : Type u_1} {E : Type u_2} (H : Graph V E) (a b : E) (S : Set V) (e : E),
+  e ∈ ((Martin.Saddle.replace H a b).induce S).edgeSet ↔ (if e = b then a else e) ∈ (H.induce S).edgeSet
+'Martin.Saddle.mem_replace_induce_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.strict_sparse_deletion : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E]
+  (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (S : Set V),
+      2 ≤ S.ncard →
+        S ⊂ (G.deleteVerts {↑v}).vertexSet → ((G.deleteVerts {↑v}).induce S).edgeSet.ncard < 2 * (S.ncard - 1)
+'Martin.Saddle.strict_sparse_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.exists_replace_trees : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E]
+  (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (a b : E),
+      a ∈ (G.deleteVerts {↑v}).edgeSet →
+        b ∈ (G.deleteVerts {↑v}).edgeSet →
+          a ≠ b →
+            have H := Martin.Saddle.replace (G.deleteVerts {↑v}) a b;
+            ∃ A B, Disjoint ↑A ↑B ∧ ↑(↑A ∪ ↑B) = H.edgeSet
+'Martin.Saddle.exists_replace_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.mem_parallel_iff : ∀ {V : Type u_1} {E : Type u_2} (H : Graph V E) (r : ℕ) (e : E × Fin r),
+  e ∈ (ResearchAtlas.Atlas0025MartinSequenceCompleteness.parallelCopies H r).edgeSet ↔ e.1 ∈ H.edgeSet
+'Martin.mem_parallel_iff' does not depend on any axioms
+@Martin.vertex_ncard_le_of_hits_cuts : ∀ {V : Type u_1} {E : Type u_2} [Finite V] (H : Graph V E) (T : Finset E),
+  (∀ (S : Set V), ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsShore H S → ∃ e ∈ T, e ∈ H.edgeCut S) →
+    H.vertexSet.ncard ≤ T.card + 1
+'Martin.vertex_ncard_le_of_hits_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.spanning_parallel_iff : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] (H : Graph V E) (r : ℕ)
+  (T : Finset (E × Fin r)),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsSpanningTree
+      (ResearchAtlas.Atlas0025MartinSequenceCompleteness.parallelCopies H r) T ↔
+    ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsSpanningTree H (Finset.image Prod.fst T) ∧ Set.InjOn Prod.fst ↑T
+'Martin.spanning_parallel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.project_tree : ∀ {V : Type u_1} {E : Type u_2} {D : Type u_3} [inst : Finite V] (H : Graph V E)
+  (K : Graph V D) (p : D → E),
+  K.vertexSet = H.vertexSet →
+    (∀ (e : D) (x y : V), K.IsLink e x y → H.IsLink (p e) x y) →
+      ∀ (A : Martin.Tree K),
+        ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsSpanningTree H (Finset.image p ↑A) ∧ Set.InjOn p ↑↑A
+'Martin.Saddle.project_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.project_pair : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [Finite E] (H : Graph V E) (a b : E),
+  a ∈ H.edgeSet →
+    b ∈ H.edgeSet →
+      a ≠ b →
+        ∀ (A B : Martin.Tree (Martin.Saddle.replace H a b)),
+          Disjoint ↑A ↑B →
+            ↑(↑A ∪ ↑B) = (Martin.Saddle.replace H a b).edgeSet →
+              ∃ T, ∀ (e : E), Martin.tupleExponent T e = (if e = b then 1 else 0) - if e = a then 1 else 0
+'Martin.Saddle.project_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.TreePartition : {V : Type u_1} → {E : Type u_2} → [Finite V] → Graph V E → ℕ → Type u_2
+'Martin.TreePartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.TreeAssignment : {V : Type u_1} → {E : Type u_2} → [Finite V] → Graph V E → ℕ → Type u_2
+'Martin.TreeAssignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.TreePartition.readOrder : {V : Type u_1} →
+  {E : Type u_2} →
+    [inst : Finite V] →
+      {G : Graph V E} → {n : ℕ} → (P : Martin.TreePartition G n) × (Fin n ≃ ↥↑P) → Martin.TreeAssignment G n
+'Martin.TreePartition.readOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.TreePartition.orderEquiv : {V : Type u_1} →
+  {E : Type u_2} →
+    [inst : Finite V] →
+      (G : Graph V E) →
+        2 ≤ G.vertexSet.ncard → (n : ℕ) → (P : Martin.TreePartition G n) × (Fin n ≃ ↥↑P) ≃ Martin.TreeAssignment G n
+'Martin.TreePartition.orderEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.TreePartition.card_assignment : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] (G : Graph V E),
+  2 ≤ G.vertexSet.ncard →
+    ∀ (n : ℕ), Nat.card (Martin.TreeAssignment G n) = n.factorial * Nat.card (Martin.TreePartition G n)
+'Martin.TreePartition.card_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.orderedCount_eq_martinTerm : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E]
+  (H : Graph V E),
+  2 ≤ H.vertexSet.ncard →
+    ∀ (r : ℕ),
+      Martin.orderedCount H r = (2 * r).factorial * ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm H r
+'Martin.orderedCount_eq_martinTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Label.Assignment : {V : Type u_1} →
+  {E : Type u_2} → [inst : Finite V] → {H : Graph V E} → {r : ℕ} → (Fin (2 * r) → Martin.Tree H) → Type u_2
+'Martin.Label.Assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Label.Decorated : {V : Type u_1} → {E : Type u_2} → [Finite V] → Graph V E → ℕ → Type u_2
+'Martin.Label.Decorated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Label.expand : {V : Type u_1} →
+  {E : Type u_2} →
+    [inst : Finite V] →
+      [Finite E] →
+        {H : Graph V E} →
+          {r : ℕ} → (T : Fin (2 * r) → Martin.Tree H) → Martin.Label.Assignment T → Fin (2 * r) → Finset (E × Fin r)
+'Martin.Label.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Label.mem_expand : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] {H : Graph V E} {r : ℕ}
+  (T : Fin (2 * r) → Martin.Tree H) (f : Martin.Label.Assignment T) (i : Fin (2 * r)) (e : E) (j : Fin r),
+  (e, j) ∈ Martin.Label.expand T f i ↔ ∃ (he : e ∈ H.edgeSet) (hi : e ∈ ↑(T i)), (f ⟨e, he⟩) ⟨i, hi⟩ = j
+'Martin.Label.mem_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Label.image_expand : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] {H : Graph V E}
+  {r : ℕ} (T : Fin (2 * r) → Martin.Tree H) (f : Martin.Label.Assignment T) (i : Fin (2 * r)),
+  Finset.image Prod.fst (Martin.Label.expand T f i) = ↑(T i)
+'Martin.Label.image_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Label.spanning_expand : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] {H : Graph V E}
+  {r : ℕ} (T : Fin (2 * r) → Martin.Tree H) (f : Martin.Label.Assignment T) (i : Fin (2 * r)),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsSpanningTree
+    (ResearchAtlas.Atlas0025MartinSequenceCompleteness.parallelCopies H r) (Martin.Label.expand T f i)
+'Martin.Label.spanning_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Label.toOrdered : {V : Type u_1} →
+  {E : Type u_2} →
+    [inst : Finite V] → [Finite E] → (H : Graph V E) → (r : ℕ) → Martin.Label.Decorated H r → { U // Martin.Ordered U }
+'Martin.Label.toOrdered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Label.injective_toOrdered : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E]
+  (H : Graph V E) (r : ℕ), Function.Injective (Martin.Label.toOrdered H r)
+'Martin.Label.injective_toOrdered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Label.surjective_toOrdered : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E]
+  (H : Graph V E) (r : ℕ), Function.Surjective (Martin.Label.toOrdered H r)
+'Martin.Label.surjective_toOrdered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Label.equivOrdered : {V : Type u_1} →
+  {E : Type u_2} →
+    [inst : Finite V] → [Finite E] → (H : Graph V E) → (r : ℕ) → Martin.Label.Decorated H r ≃ { U // Martin.Ordered U }
+'Martin.Label.equivOrdered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Label.card_assignment : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [Finite E] {H : Graph V E} {r : ℕ}
+  (T : Fin (2 * r) → Martin.Tree H),
+  Martin.Balanced T → Nat.card (Martin.Label.Assignment T) = r.factorial ^ H.edgeSet.ncard
+'Martin.Label.card_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.orderedCount_eq_tupleCount : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [Finite E] (H : Graph V E)
+  (r : ℕ), Martin.orderedCount H r = r.factorial ^ H.edgeSet.ncard * Martin.tupleCount H r
+'Martin.orderedCount_eq_tupleCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_count : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (H : Graph V E),
+  2 ≤ H.vertexSet.ncard →
+    ∀ (r : ℕ),
+      (2 * r).factorial * ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm H r =
+        r.factorial ^ H.edgeSet.ncard * Martin.tupleCount H r
+'Martin.martin_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_moments : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (H : Graph V E),
+  2 ≤ H.vertexSet.ncard →
+    ∀ (r : ℕ),
+      ↑(2 * r).factorial * ↑(ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm H r) =
+        ↑r.factorial ^ H.edgeSet.ncard * Martin.moments (Martin.phi H) r
+'Martin.martin_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.deletion_two_le : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet), 2 ≤ (G.deleteVerts {↑v}).vertexSet.ncard
+'Martin.deletion_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_count_deletion : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (r : ℕ),
+      (2 * r).factorial * ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (G.deleteVerts {↑v}) r =
+        r.factorial ^ (2 * (G.vertexSet.ncard - 2)) * Martin.tupleCount (G.deleteVerts {↑v}) r
+'Martin.martin_count_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_moments_deletion : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (r : ℕ),
+      ↑(2 * r).factorial * ↑(ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (G.deleteVerts {↑v}) r) =
+        ↑r.factorial ^ (2 * (G.vertexSet.ncard - 2)) * Martin.moments (Martin.phi (G.deleteVerts {↑v})) r
+'Martin.martin_moments_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martinTerm_eq_iff_weighted_moments_eq : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E]
+  {V' : Type u_3} {E' : Type u_4} [inst_2 : Finite V'] [inst_3 : Finite E'] (H : Graph V E) (K : Graph V' E'),
+  2 ≤ H.vertexSet.ncard →
+    2 ≤ K.vertexSet.ncard →
+      ∀ (r : ℕ),
+        ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm H r =
+            ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm K r ↔
+          ↑r.factorial ^ H.edgeSet.ncard * Martin.moments (Martin.phi H) r =
+            ↑r.factorial ^ K.edgeSet.ncard * Martin.moments (Martin.phi K) r
+'Martin.martinTerm_eq_iff_weighted_moments_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martinTerm_eq_iff_moments_eq : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E]
+  {V' : Type u_3} {E' : Type u_4} [inst_2 : Finite V'] [inst_3 : Finite E'] (H : Graph V E) (K : Graph V' E'),
+  2 ≤ H.vertexSet.ncard →
+    2 ≤ K.vertexSet.ncard →
+      H.edgeSet.ncard = K.edgeSet.ncard →
+        ∀ (r : ℕ),
+          ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm H r =
+              ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm K r ↔
+            Martin.moments (Martin.phi H) r = Martin.moments (Martin.phi K) r
+'Martin.martinTerm_eq_iff_moments_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.balanced_pair : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] {H : Graph V E} (A B : Martin.Tree H),
+  Disjoint ↑A ↑B →
+    ↑(↑A ∪ ↑B) = H.edgeSet →
+      ∀ {r : ℕ} (S : Finset (Fin (2 * r))), S.card = r → Martin.Balanced fun i => if i ∈ S then A else B
+'Martin.balanced_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.choose_le_tupleCount : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [Finite E] {H : Graph V E}
+  (A B : Martin.Tree H),
+  A ≠ B → Disjoint ↑A ↑B → ↑(↑A ∪ ↑B) = H.edgeSet → ∀ (r : ℕ), (2 * r).choose r ≤ Martin.tupleCount H r
+'Martin.choose_le_tupleCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.tupleCount_le : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [Finite E] (H : Graph V E) (r : ℕ),
+  Martin.tupleCount H r ≤ Nat.card (Martin.Tree H) ^ (2 * r)
+'Martin.tupleCount_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.choose_le_tupleCount_deletion : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E]
+  (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (r : ℕ), (2 * r).choose r ≤ Martin.tupleCount (G.deleteVerts {↑v}) r
+'Martin.choose_le_tupleCount_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.tupleCount_pos_deletion : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (r : ℕ), 0 < Martin.tupleCount (G.deleteVerts {↑v}) r
+'Martin.tupleCount_pos_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.moments_pos_deletion : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (r : ℕ), 0 < Martin.moments (Martin.phi (G.deleteVerts {↑v})) r
+'Martin.moments_pos_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martinTerm_pos_deletion : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (r : ℕ),
+      0 < ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (G.deleteVerts {↑v}) r
+'Martin.martinTerm_pos_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.exists_pair_difference : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E]
+  (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (a b : ↑(G.deleteVerts {↑v}).edgeSet),
+      ∃ T, Martin.tupleExponent T = Martin.Saddle.axis ↑b - Martin.Saddle.axis ↑a
+'Martin.Saddle.exists_pair_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.rich_steps : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (e : ↑(G.deleteVerts {↑v}).edgeSet),
+      Martin.Saddle.Rich (Martin.Saddle.steps (G.deleteVerts {↑v}) e)
+'Martin.Saddle.rich_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.value_pos : ∀ {A : Type u_1} {D : Type u_2} [inst : Fintype A] [inst_1 : Fintype D] (v : A → D → ℤ),
+  Martin.Saddle.Rich v → ∀ (x : D → ℝ), 0 < Martin.Saddle.value v x
+'Martin.Saddle.value_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.continuous_value : ∀ {A : Type u_1} {D : Type u_2} [inst : Fintype A] [inst_1 : Fintype D]
+  (v : A → D → ℤ), Continuous (Martin.Saddle.value v)
+'Martin.Saddle.continuous_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.coord_bound : ∀ {A : Type u_1} {D : Type u_2} [inst : Fintype A] [inst_1 : Fintype D] (v : A → D → ℤ),
+  Martin.Saddle.Rich v → ∀ (x : D → ℝ) (i : D), |x i| ≤ Martin.Saddle.value v x
+'Martin.Saddle.coord_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.exists_minimum : ∀ {A : Type u_1} {D : Type u_2} [inst : Fintype A] [inst_1 : Fintype D] (v : A → D → ℤ),
+  Martin.Saddle.Rich v → ∃ x, ∀ (y : D → ℝ), Martin.Saddle.value v x ≤ Martin.Saddle.value v y
+'Martin.Saddle.exists_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.centered_of_minimum : ∀ {A : Type u_1} {D : Type u_2} [inst : Fintype A] [inst_1 : Fintype D]
+  (v : A → D → ℤ),
+  Martin.Saddle.Rich v →
+    ∀ (x : D → ℝ),
+      (∀ (y : D → ℝ), Martin.Saddle.value v x ≤ Martin.Saddle.value v y) →
+        Martin.Saddle.Centered v (Martin.Saddle.weight v x)
+'Martin.Saddle.centered_of_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.strictConvexOn_value : ∀ {A : Type u_1} {D : Type u_2} [inst : Fintype A] [inst_1 : Fintype D]
+  (v : A → D → ℤ), Martin.Saddle.Rich v → StrictConvexOn ℝ Set.univ (Martin.Saddle.value v)
+'Martin.Saddle.strictConvexOn_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.exists_unique_minimum : ∀ {A : Type u_1} {D : Type u_2} [inst : Fintype A] [inst_1 : Fintype D]
+  (v : A → D → ℤ), Martin.Saddle.Rich v → ∃! x, ∀ (y : D → ℝ), Martin.Saddle.value v x ≤ Martin.Saddle.value v y
+'Martin.Saddle.exists_unique_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.displacement : {A : Type u_1} → {D : Type u_2} → (A → D → ℤ) → {n : ℕ} → (Fin n → A) → D → ℤ
+'Martin.Saddle.displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.displacement_bound : ∀ {A : Type u_1} {D : Type u_2} (v : A → D → ℤ),
+  Martin.Saddle.Small v → ∀ {n : ℕ} (w : Fin n → A) (i : D), (Martin.Saddle.displacement v w i).natAbs ≤ n
+'Martin.Saddle.displacement_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.moments_words : ∀ {A : Type u_1} {D : Type u_2} [inst : Fintype A] [inst_1 : Fintype D] (v : A → D → ℤ)
+  (n : ℕ), Martin.moments (Martin.Saddle.poly v) n = ∑ w, if Martin.Saddle.displacement v w = 0 then 1 else 0
+'Martin.Saddle.moments_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.dot_displacement : ∀ {A : Type u_1} {D : Type u_2} [inst : Fintype D] (v : A → D → ℤ) (x : D → ℝ) {n : ℕ}
+  (w : Fin n → A), Martin.Saddle.dot x (Martin.Saddle.displacement v w) = ∑ i, Martin.Saddle.dot x (v (w i))
+'Martin.Saddle.dot_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.wave_power : ∀ {A : Type u_1} {D : Type u_2} [inst : Fintype A] [inst_1 : Fintype D] (v : A → D → ℤ)
+  (x θ : D → ℝ),
+  0 < Martin.Saddle.value v x →
+    ∀ (n : ℕ),
+      ↑(Martin.Saddle.value v x) ^ n * Martin.Saddle.wave v (Martin.Saddle.weight v x) θ ^ n =
+        ∑ w,
+          ↑(Real.exp (Martin.Saddle.dot x (Martin.Saddle.displacement v w))) *
+            Complex.exp (↑(Martin.Saddle.dot θ (Martin.Saddle.displacement v w)) * Complex.I)
+'Martin.Saddle.wave_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.grid_orthogonality : ∀ {D : Type u_1} [inst : Fintype D] (n : ℕ) (u : D → ℤ),
+  (∀ (i : D), (u i).natAbs ≤ n) →
+    ∑ j ∈ Martin.Saddle.grid D n, Complex.exp (↑(Martin.Saddle.dot (Martin.Saddle.angle n j) u) * Complex.I) =
+      if u = 0 then ↑((2 * ↑n + 1) ^ Fintype.card D) else 0
+'Martin.Saddle.grid_orthogonality' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.fourier_extraction : ∀ {A : Type u_1} {D : Type u_2} [inst : Fintype A] [inst_1 : Fintype D]
+  (v : A → D → ℤ),
+  Martin.Saddle.Small v →
+    ∀ (x : D → ℝ),
+      0 < Martin.Saddle.value v x →
+        ∀ (n : ℕ),
+          Martin.Saddle.value v x ^ n *
+              ∑ j ∈ Martin.Saddle.grid D n, Martin.Saddle.mode v (Martin.Saddle.weight v x) n j =
+            (2 * ↑n + 1) ^ Fintype.card D * ↑(Martin.moments (Martin.Saddle.poly v) n)
+'Martin.Saddle.fourier_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.Centered.dot_zero : ∀ {A : Type u_1} {D : Type u_2} [inst : Fintype A] [inst_1 : Fintype D]
+  {v : A → D → ℤ} {p : A → ℝ}, Martin.Saddle.Centered v p → ∀ (x : D → ℝ), ∑ a, p a * Martin.Saddle.dot x (v a) = 0
+'Martin.Saddle.Centered.dot_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.Centered.wave_bounds : ∀ {A : Type u_1} {D : Type u_2} [inst : Fintype A] [inst_1 : Fintype D]
+  {v : A → D → ℤ} {p : A → ℝ},
+  Martin.Saddle.Centered v p →
+    ∀ (x : D → ℝ) {b : ℝ},
+      b ≤ 1 →
+        (∀ (a : A), |Martin.Saddle.dot x (v a)| ≤ b) →
+          ‖Martin.Saddle.wave v p x‖ ≤ 1 ∧
+            1 - b ^ 2 ≤ (Martin.Saddle.wave v p x).re ∧ |(Martin.Saddle.wave v p x).im| ≤ b ^ 3
+'Martin.Saddle.Centered.wave_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.wave_taylor : ∀ {A : Type u_1} {D : Type u_2} [inst : Fintype A] [inst_1 : Fintype D] (v : A → D → ℤ)
+  (p : A → ℝ),
+  Martin.Saddle.Small v →
+    Martin.Saddle.Centered v p →
+      ∀ (R : ℕ),
+        ∃ C,
+          0 < C ∧
+            ∀ᶠ (t : ℕ) in Filter.atTop,
+              ∀ j ∈ Martin.Saddle.grid D (R * t),
+                have z := Martin.Saddle.wave v p (Martin.Saddle.angle (t ^ 2) j);
+                ‖z‖ ≤ 1 ∧ 1 - C / ↑t ^ 2 ≤ z.re ∧ |z.im| ≤ C / ↑t ^ 3
+'Martin.Saddle.wave_taylor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.abs_pow_re_sub_re_pow_le : ∀ {z : ℂ}, ‖z‖ ≤ 1 → ∀ (n : ℕ), |z.re ^ n - (z ^ n).re| ≤ ↑n * |z.im|
+'Martin.Saddle.abs_pow_re_sub_re_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.re_pow_lower : ∀ {z : ℂ} {C : ℝ} {n : ℕ},
+  ‖z‖ ≤ 1 → 0 < C → 2 * C ≤ ↑n → 1 - C / ↑n ≤ z.re → Real.exp (-(2 * C)) - ↑n * |z.im| ≤ (z ^ n).re
+'Martin.Saddle.re_pow_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.re_pow_sq_lower : ∀ {C : ℝ},
+  0 < C →
+    ∀ᶠ (t : ℕ) in Filter.atTop,
+      ∀ (z : ℂ), ‖z‖ ≤ 1 → 1 - C / ↑t ^ 2 ≤ z.re → |z.im| ≤ C / ↑t ^ 3 → Real.exp (-(2 * C)) / 2 ≤ (z ^ t ^ 2).re
+'Martin.Saddle.re_pow_sq_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.mode_near : ∀ {A : Type u_1} {D : Type u_2} [inst : Fintype A] [inst_1 : Fintype D] (v : A → D → ℤ)
+  (p : A → ℝ),
+  Martin.Saddle.Small v →
+    Martin.Saddle.Centered v p →
+      ∀ (R : ℕ),
+        ∃ b,
+          0 < b ∧ ∀ᶠ (t : ℕ) in Filter.atTop, ∀ j ∈ Martin.Saddle.grid D (R * t), b ≤ Martin.Saddle.mode v p (t ^ 2) j
+'Martin.Saddle.mode_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.wave_decay : ∀ {A : Type u_1} {D : Type u_2} [inst : Fintype A] [inst_1 : Fintype D] (v : A → D → ℤ)
+  (p : A → ℝ),
+  Martin.Saddle.Rich v →
+    Martin.Saddle.Centered v p →
+      ∃ c,
+        0 < c ∧
+          ∀ (n : ℕ),
+            0 < n →
+              ∀ j ∈ Martin.Saddle.grid D n,
+                ‖Martin.Saddle.wave v p (Martin.Saddle.angle n j)‖ ≤
+                  Real.exp (-c * (↑(Martin.Saddle.radius j) / ↑n) ^ 2)
+'Martin.Saddle.wave_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.mode_decay : ∀ {A : Type u_1} {D : Type u_2} [inst : Fintype A] [inst_1 : Fintype D] (v : A → D → ℤ)
+  (p : A → ℝ),
+  Martin.Saddle.Rich v →
+    Martin.Saddle.Centered v p →
+      ∃ c,
+        0 < c ∧
+          ∀ (t : ℕ),
+            0 < t →
+              ∀ j ∈ Martin.Saddle.grid D (t ^ 2),
+                |Martin.Saddle.mode v p (t ^ 2) j| ≤ Real.exp (-c * ↑(Martin.Saddle.radius j / t))
+'Martin.Saddle.mode_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.shell_card : ∀ {D : Type u_1} [inst : Fintype D] {t : ℕ},
+  0 < t →
+    ∀ (m : ℕ) (s : Finset (D → ℤ)),
+      (∀ j ∈ s, Martin.Saddle.radius j / t = m) → s.card ≤ (3 * (m + 1) * t) ^ Fintype.card D
+'Martin.Saddle.shell_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin.Saddle.shell_bound : ∀ (D : Type u_1) [inst : Fintype D] (c : ℝ),
+  0 < c →
+    ∃ B,
+      Filter.Tendsto B Filter.atTop (nhds 0) ∧
+        ∀ (t : ℕ),
+          0 < t →
+            ∀ (R : ℕ) (s : Finset (D → ℤ)) (u : (D → ℤ) → ℝ),
+              (∀ j ∈ s, R ≤ Martin.Saddle.radius j / t) →
+                (∀ j ∈ s, |u j| ≤ Real.exp (-c * ↑(Martin.Saddle.radius j / t))) →
+                  |∑ j ∈ s, u j| ≤ B R * ↑t ^ Fintype.card D
+'Martin.Saddle.shell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.sum_bounds : ∀ {A : Type u_1} {D : Type u_2} [inst : Fintype A] [inst_1 : Fintype D] (v : A → D → ℤ)
+  (p : A → ℝ),
+  Martin.Saddle.Small v →
+    Martin.Saddle.Rich v →
+      Martin.Saddle.Centered v p →
+        ∃ L B,
+          0 < L ∧
+            0 < B ∧
+              ∀ᶠ (t : ℕ) in Filter.atTop,
+                L * ↑t ^ Fintype.card D ≤ ∑ j ∈ Martin.Saddle.grid D (t ^ 2), Martin.Saddle.mode v p (t ^ 2) j ∧
+                  ∑ j ∈ Martin.Saddle.grid D (t ^ 2), Martin.Saddle.mode v p (t ^ 2) j ≤ B * ↑t ^ Fintype.card D
+'Martin.Saddle.sum_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.Scale.eventually_lt : ∀ {a b : ℕ → ℚ} {c e : ℝ} {d f : ℕ},
+  Martin.Saddle.Scale a c d →
+    Martin.Saddle.Scale b e f → c < e ∨ c = e ∧ f < d → ∀ᶠ (t : ℕ) in Filter.atTop, a (t ^ 2) < b (t ^ 2)
+'Martin.Saddle.Scale.eventually_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.Scale.eq_of_frequently_eq : ∀ {a b : ℕ → ℚ} {c e : ℝ} {d f : ℕ},
+  Martin.Saddle.Scale a c d →
+    Martin.Saddle.Scale b e f → (∃ᶠ (t : ℕ) in Filter.atTop, a (t ^ 2) = b (t ^ 2)) → c = e ∧ d = f
+'Martin.Saddle.Scale.eq_of_frequently_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.Scale.unique : ∀ {a : ℕ → ℚ} {c e : ℝ} {d f : ℕ},
+  Martin.Saddle.Scale a c d → Martin.Saddle.Scale a e f → c = e ∧ d = f
+'Martin.Saddle.Scale.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.scale_at_minimum : ∀ {A : Type u_1} {D : Type u_2} [inst : Fintype A] [inst_1 : Fintype D]
+  (v : A → D → ℤ),
+  Martin.Saddle.Small v →
+    Martin.Saddle.Rich v →
+      ∀ (x : D → ℝ),
+        (∀ (y : D → ℝ), Martin.Saddle.value v x ≤ Martin.Saddle.value v y) →
+          Martin.Saddle.Scale (Martin.moments (Martin.Saddle.poly v)) (Martin.Saddle.value v x) (Fintype.card D)
+'Martin.Saddle.scale_at_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Saddle.identify : ∀ {A : Type u_1} {D : Type u_2} {B : Type u_3} {E : Type u_4} [inst : Fintype A]
+  [inst_1 : Fintype D] [inst_2 : Fintype B] [inst_3 : Fintype E] (u : A → D → ℤ) (v : B → E → ℤ),
+  Martin.Saddle.Small u →
+    Martin.Saddle.Small v →
+      Martin.Saddle.Rich u →
+        Martin.Saddle.Rich v →
+          ∀ (x : D → ℝ) (y : E → ℝ),
+            (∀ (t : D → ℝ), Martin.Saddle.value u x ≤ Martin.Saddle.value u t) →
+              (∀ (t : E → ℝ), Martin.Saddle.value v y ≤ Martin.Saddle.value v t) →
+                (∃ᶠ (n : ℕ) in Filter.atTop,
+                    Martin.moments (Martin.Saddle.poly u) (n ^ 2) = Martin.moments (Martin.Saddle.poly v) (n ^ 2)) →
+                  Martin.Saddle.value u x = Martin.Saddle.value v y ∧ Fintype.card D = Fintype.card E
+'Martin.Saddle.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin.SplitsFrom : ℕ → (ℕ → ℚ) → (ℕ → ℚ) → Prop
+'Martin.SplitsFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.SplitsFrom.mul_const : ∀ {N : ℕ} {f c : ℕ → ℚ},
+  Martin.SplitsFrom N f c → ∀ (q : ℚ), Martin.SplitsFrom N (fun n => f n * q) c
+'Martin.SplitsFrom.mul_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.SplitsFrom.mul_eval : ∀ {N : ℕ} {f c : ℕ → ℚ},
+  Martin.SplitsFrom N f c → ∀ (P : Polynomial ℚ), Martin.SplitsFrom N (fun n => Polynomial.eval (↑n) P * f n) c
+'Martin.SplitsFrom.mul_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.SplitsFrom.insert_digit : ∀ {N : ℕ} {ι : Type u_1} (s : Finset ι) (F C : ι → ℕ → ℚ),
+  (∀ i ∈ s, Martin.SplitsFrom N (F i) (C i)) →
+    (∀ (n : ℕ), N ≤ n → ∑ i ∈ s, F i n = 0) → ∀ (r : ℕ), N ≤ r → ∀ (m : ℕ), ∑ i ∈ s, F i r * C i m = 0
+'Martin.SplitsFrom.insert_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.SplitsFrom.group : ∀ {N : ℕ} {ι : Type u_1} (s : Finset ι) (F C : ι → ℕ → ℚ),
+  (∀ i ∈ s, Martin.SplitsFrom N (F i) (C i)) →
+    (∀ (n : ℕ), N ≤ n → ∑ i ∈ s, F i n = 0) → ∀ (z : ℕ → ℚ) (n : ℕ), N ≤ n → ∑ i ∈ s with C i = z, F i n = 0
+'Martin.SplitsFrom.group' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.moments_split : ∀ {σ : Type u_1} (f : Martin.Laurent σ) (N : ℕ),
+  Martin.SplitsFrom N (Martin.moments f) (Martin.moments f)
+'Martin.moments_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.term : {σ : Type u_1} → Martin.Laurent σ → Martin.Laurent σ → ℕ → Polynomial ℚ → ℕ → ℚ
+'Martin.term' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.term_split : ∀ {σ : Type u_1} (f b : Martin.Laurent σ) (k : ℕ) (P : Polynomial ℚ) {N : ℕ},
+  k ≤ N → Martin.SplitsFrom N (Martin.term f b k P) (Martin.moments f)
+'Martin.term_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.grouping_from : ∀ {ι : Type u_1} {D : ι → Type u_2} (s : Finset ι) (Φ b : (i : ι) → Martin.Laurent (D i))
+  (k : ι → ℕ) (P : ι → Polynomial ℚ) (N : ℕ),
+  (∀ i ∈ s, k i ≤ N) →
+    (∀ (n : ℕ), N ≤ n → ∑ i ∈ s, Martin.term (Φ i) (b i) (k i) (P i) n = 0) →
+      ∀ (n : ℕ), N ≤ n → ∀ (z : ℕ → ℚ), ∑ i ∈ s with Martin.moments (Φ i) = z, Martin.term (Φ i) (b i) (k i) (P i) n = 0
+'Martin.grouping_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.constant_term_grouping : ∀ {ι : Type u_1} {D : ι → Type u_2} (s : Finset ι)
+  (Φ b : (i : ι) → Martin.Laurent (D i)) (k : ι → ℕ) (P : ι → Polynomial ℚ),
+  (∀ᶠ (n : ℕ) in Filter.atTop, ∑ i ∈ s, Polynomial.eval (↑n) (P i) * Martin.ct (b i * Φ i ^ (n - k i)) = 0) →
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      ∀ (z : ℕ → ℚ),
+        ∑ i ∈ s with Martin.moments (Φ i) = z, Polynomial.eval (↑n) (P i) * Martin.ct (b i * Φ i ^ (n - k i)) = 0
+'Martin.constant_term_grouping' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Agree.sub : ∀ {p : Martin.PrimeIndex} {a b c d : ℚ},
+  Martin.Agree p a b → Martin.Agree p c d → Martin.Agree p (a - c) (b - d)
+'Martin.Agree.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.eventually_prime_mul : ∀ {m : ℕ},
+  0 < m → ∀ {P : ℕ → Prop}, (∀ᶠ (n : ℕ) in Filter.atTop, P n) → ∀ᶠ (p : Martin.PrimeIndex) in Filter.atTop, P (↑p * m)
+'Martin.eventually_prime_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.moments_prime_mul : ∀ {σ : Type u_1} (f : Martin.Laurent σ) (m : ℕ),
+  ∀ᶠ (p : Martin.PrimeIndex) in Filter.atTop, Martin.Agree p (Martin.moments f (↑p * m)) (Martin.moments f m)
+'Martin.moments_prime_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.moments_zero_of_eventually_zero : ∀ {σ : Type u_1} (f : Martin.Laurent σ),
+  (∀ᶠ (n : ℕ) in Filter.atTop, Martin.moments f n = 0) → ∀ (m : ℕ), 0 < m → Martin.moments f m = 0
+'Martin.moments_zero_of_eventually_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.moments_eq_of_eventually_eq : ∀ {σ : Type u_1} {τ : Type u_2} (f : Martin.Laurent σ) (g : Martin.Laurent τ),
+  (∀ᶠ (n : ℕ) in Filter.atTop, Martin.moments f n = Martin.moments g n) → Martin.moments f = Martin.moments g
+'Martin.moments_eq_of_eventually_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.factorial_moments_rigidity : ∀ {σ : Type u_1} {τ : Type u_2} (f : Martin.Laurent σ) (g : Martin.Laurent τ)
+  (d e : ℕ),
+  (∀ᶠ (n : ℕ) in Filter.atTop, ↑n.factorial ^ d * Martin.moments f n = ↑n.factorial ^ e * Martin.moments g n) →
+    Martin.moments f = Martin.moments g ∧ (d = e ∨ ∀ (m : ℕ), 0 < m → Martin.moments f m = 0)
+'Martin.factorial_moments_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_tail : ∀ {V : Type u_1} {E : Type u_2} {W : Type u_3} {D : Type u_4} [inst : Finite V]
+  [inst_1 : Finite E] [inst_2 : Finite W] [inst_3 : Finite D] (H : Graph V E) (K : Graph W D),
+  2 ≤ H.vertexSet.ncard →
+    2 ≤ K.vertexSet.ncard →
+      (∀ᶠ (r : ℕ) in Filter.atTop,
+          ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm H r =
+            ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm K r) →
+        ∀ (r : ℕ),
+          ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm H r =
+            ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm K r
+'Martin.martin_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.coeff_psi_pow : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (H : Graph V E) (r : ℕ),
+  (Martin.psi H ^ (2 * r)).coeff (r • Martin.edgeVector H) = ↑(Martin.tupleCount H r)
+'Martin.coeff_psi_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_coefficient : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (H : Graph V E),
+  2 ≤ H.vertexSet.ncard →
+    ∀ (r : ℕ),
+      ↑(2 * r).factorial * ↑(ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm H r) =
+        ↑r.factorial ^ H.edgeSet.ncard * (Martin.psi H ^ (2 * r)).coeff (r • Martin.edgeVector H)
+'Martin.martin_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_coefficient_deletion : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E]
+  (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (r : ℕ),
+      have H := G.deleteVerts {↑v};
+      ↑(2 * r).factorial * ↑(ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm H r) =
+        ↑r.factorial ^ (2 * (G.vertexSet.ncard - 2)) * (Martin.psi H ^ (2 * r)).coeff (r • Martin.edgeVector H)
+'Martin.martin_coefficient_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.card_freeEdge_deletion : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (e₀ : ↑(G.deleteVerts {↑v}).edgeSet),
+      Nat.card (Martin.FreeEdge (G.deleteVerts {↑v}) e₀) = 2 * (G.vertexSet.ncard - 2) - 1
+'Martin.card_freeEdge_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_chart_deletion : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (e₀ : ↑(G.deleteVerts {↑v}).edgeSet) (r : ℕ),
+      ↑(2 * r).factorial * ↑(ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (G.deleteVerts {↑v}) r) =
+        ↑r.factorial ^ (2 * (G.vertexSet.ncard - 2)) * Martin.moments (Martin.phiChart (G.deleteVerts {↑v}) e₀) r
+'Martin.martin_chart_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_tail_deletion : ∀ {V : Type u_1} {E : Type u_2} {W : Type u_3} {D : Type u_4} [inst : Finite V]
+  [inst_1 : Finite E] [inst_2 : Finite W] [inst_3 : Finite D] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (K : Graph W D),
+      ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion K →
+        ∀ (w : ↑K.vertexSet),
+          (∀ᶠ (r : ℕ) in Filter.atTop,
+              ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (G.deleteVerts {↑v}) r =
+                ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (K.deleteVerts {↑w}) r) ↔
+            ∀ (r : ℕ),
+              1 ≤ r →
+                ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (G.deleteVerts {↑v}) r =
+                  ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (K.deleteVerts {↑w}) r
+'Martin.martin_tail_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_eq_iff_size_moments : ∀ {V : Type u_1} {E : Type u_2} {W : Type u_3} {D : Type u_4} [inst : Finite V]
+  [inst_1 : Finite E] [inst_2 : Finite W] [inst_3 : Finite D] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (K : Graph W D),
+      ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion K →
+        ∀ (w : ↑K.vertexSet),
+          (∀ (r : ℕ),
+              1 ≤ r →
+                ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (G.deleteVerts {↑v}) r =
+                  ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (K.deleteVerts {↑w}) r) ↔
+            G.vertexSet.ncard = K.vertexSet.ncard ∧
+              Martin.moments (Martin.phi (G.deleteVerts {↑v})) = Martin.moments (Martin.phi (K.deleteVerts {↑w}))
+'Martin.martin_eq_iff_size_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_function_eq_iff : ∀ {V : Type u_1} {E : Type u_2} {W : Type u_3} {D : Type u_4} [inst : Finite V]
+  [inst_1 : Finite E] [inst_2 : Finite W] [inst_3 : Finite D] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (K : Graph W D),
+      ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion K →
+        ∀ (w : ↑K.vertexSet),
+          ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (G.deleteVerts {↑v}) =
+              ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (K.deleteVerts {↑w}) ↔
+            G.vertexSet.ncard = K.vertexSet.ncard ∧
+              Martin.moments (Martin.phi (G.deleteVerts {↑v})) = Martin.moments (Martin.phi (K.deleteVerts {↑w}))
+'Martin.martin_function_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_tail_iff_chart : ∀ {V : Type u_1} {E : Type u_2} {W : Type u_3} {D : Type u_4} [inst : Finite V]
+  [inst_1 : Finite E] [inst_2 : Finite W] [inst_3 : Finite D] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (K : Graph W D),
+      ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion K →
+        ∀ (w : ↑K.vertexSet) (e : ↑(G.deleteVerts {↑v}).edgeSet) (d : ↑(K.deleteVerts {↑w}).edgeSet),
+          (∀ᶠ (r : ℕ) in Filter.atTop,
+              ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (G.deleteVerts {↑v}) r =
+                ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (K.deleteVerts {↑w}) r) ↔
+            G.vertexSet.ncard - 2 = K.vertexSet.ncard - 2 ∧
+              Martin.moments (Martin.phiChart (G.deleteVerts {↑v}) e) =
+                Martin.moments (Martin.phiChart (K.deleteVerts {↑w}) d)
+'Martin.martin_tail_iff_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.positiveValues : {V : Type u_1} →
+  {E : Type u_2} → [Finite V] → [Fintype E] → (H : Graph V E) → ↑H.edgeSet → Set ℝ
+'Martin.positiveValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.positiveValues_eq_range : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Fintype E] (H : Graph V E)
+  (e : ↑H.edgeSet), Martin.positiveValues H e = Set.range (Martin.Saddle.value (Martin.Saddle.steps H e))
+'Martin.positiveValues_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.chart_scale : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Fintype E] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (e : ↑(G.deleteVerts {↑v}).edgeSet),
+      let H := G.deleteVerts {↑v};
+      ∃ c,
+        IsLeast (Martin.positiveValues H e) c ∧
+          Martin.Saddle.Scale (Martin.moments (Martin.phiChart H e)) c (Nat.card (Martin.FreeEdge H e))
+'Martin.chart_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.dimension_minimum : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Fintype E] {W : Type u_3}
+  {D : Type u_4} [inst_2 : Finite W] [inst_3 : Fintype D] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (e : ↑(G.deleteVerts {↑v}).edgeSet) (K : Graph W D),
+      ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion K →
+        ∀ (w : ↑K.vertexSet) (d : ↑(K.deleteVerts {↑w}).edgeSet),
+          (∃ᶠ (t : ℕ) in Filter.atTop,
+              Martin.moments (Martin.phiChart (G.deleteVerts {↑v}) e) (t ^ 2) =
+                Martin.moments (Martin.phiChart (K.deleteVerts {↑w}) d) (t ^ 2)) →
+            Nat.card (Martin.FreeEdge (G.deleteVerts {↑v}) e) = Nat.card (Martin.FreeEdge (K.deleteVerts {↑w}) d) ∧
+              G.vertexSet.ncard = K.vertexSet.ncard ∧
+                ∃ c,
+                  0 < c ∧
+                    IsLeast (Martin.positiveValues (G.deleteVerts {↑v}) e) c ∧
+                      IsLeast (Martin.positiveValues (K.deleteVerts {↑w}) d) c
+'Martin.dimension_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.deletion_edge_nonempty : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet), (G.deleteVerts {↑v}).edgeSet.Nonempty
+'Martin.deletion_edge_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.moments_chart_deletion : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (e : ↑(G.deleteVerts {↑v}).edgeSet),
+      Martin.moments (Martin.phiChart (G.deleteVerts {↑v}) e) = Martin.moments (Martin.phi (G.deleteVerts {↑v}))
+'Martin.moments_chart_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.size_of_moments : ∀ {V : Type u_1} {E : Type u_2} {W : Type u_3} {D : Type u_4} [inst : Finite V]
+  [inst_1 : Finite E] [inst_2 : Finite W] [inst_3 : Finite D] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (K : Graph W D),
+      ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion K →
+        ∀ (w : ↑K.vertexSet),
+          Martin.moments (Martin.phi (G.deleteVerts {↑v})) = Martin.moments (Martin.phi (K.deleteVerts {↑w})) →
+            G.vertexSet.ncard = K.vertexSet.ncard
+'Martin.size_of_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_iff_moments : ∀ {V : Type u_1} {E : Type u_2} {W : Type u_3} {D : Type u_4} [inst : Finite V]
+  [inst_1 : Finite E] [inst_2 : Finite W] [inst_3 : Finite D] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (K : Graph W D),
+      ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion K →
+        ∀ (w : ↑K.vertexSet),
+          (∀ (r : ℕ),
+              1 ≤ r →
+                ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (G.deleteVerts {↑v}) r =
+                  ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (K.deleteVerts {↑w}) r) ↔
+            Martin.moments (Martin.phi (G.deleteVerts {↑v})) = Martin.moments (Martin.phi (K.deleteVerts {↑w}))
+'Martin.martin_iff_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_iff_chart : ∀ {V : Type u_1} {E : Type u_2} {W : Type u_3} {D : Type u_4} [inst : Finite V]
+  [inst_1 : Finite E] [inst_2 : Finite W] [inst_3 : Finite D] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (K : Graph W D),
+      ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion K →
+        ∀ (w : ↑K.vertexSet) (e : ↑(G.deleteVerts {↑v}).edgeSet) (d : ↑(K.deleteVerts {↑w}).edgeSet),
+          (∀ (r : ℕ),
+              1 ≤ r →
+                ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (G.deleteVerts {↑v}) r =
+                  ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (K.deleteVerts {↑w}) r) ↔
+            Martin.moments (Martin.phiChart (G.deleteVerts {↑v}) e) =
+              Martin.moments (Martin.phiChart (K.deleteVerts {↑w}) d)
+'Martin.martin_iff_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin.sample : ℕ → (ℕ → ℚ) → ℕ → ℚ
+'Martin.sample' does not depend on any axioms
+@Martin.SplitsFrom.sample_split : ∀ {c : ℕ → ℚ},
+  Martin.SplitsFrom 0 c c → ∀ (q : ℕ), Martin.SplitsFrom 1 (Martin.sample q c) (Martin.sample q c)
+'Martin.SplitsFrom.sample_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.SplitsFrom.factorial_group : ∀ {ι : Type u_1} {N : ℕ} (s : Finset ι) (F C : ι → ℕ → ℚ) (d : ι → ℕ) {q a : ℕ},
+  0 < q →
+    (∀ i ∈ s, Martin.SplitsFrom N (F i) (C i)) →
+      (∀ i ∈ s, Martin.SplitsFrom 0 (C i) (C i)) →
+        (∀ i ∈ s, ∀ (r : ℕ), N ≤ r → r ≡ a [MOD q] → F i r ≠ 0 → ∃ m, 1 ≤ m ∧ Martin.sample q (C i) m ≠ 0) →
+          (∀ᶠ (n : ℕ) in Filter.atTop, n ≡ a [MOD q] → ∑ i ∈ s, ↑n.factorial ^ d i * F i n = 0) →
+            ∀ (e : ℕ) (z : ℕ → ℚ) (r : ℕ),
+              N ≤ r → r ≡ a [MOD q] → ∑ i ∈ s with d i = e ∧ Martin.sample q (C i) = z, F i r = 0
+'Martin.SplitsFrom.factorial_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.clear_ratFunc : ∀ {ι : Type u_1} {K : Type u_2} [inst : Field K] [CharZero K] (s : Finset ι)
+  (P : ι → RatFunc K),
+  ∃ d Q,
+    d ≠ 0 ∧
+      (∀ᶠ (n : ℕ) in Filter.atTop,
+          Polynomial.eval (↑n) d ≠ 0 ∧
+            ∀ i ∈ s, Polynomial.eval (↑n) (Q i) = Polynomial.eval (↑n) d * RatFunc.eval (RingHom.id K) (↑n) (P i)) ∧
+        ∀ t ⊆ s, ∑ i ∈ t, Q i = 0 ↔ ∑ i ∈ t, P i = 0
+'Martin.clear_ratFunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.clear_ratFunc_relation : ∀ {ι : Type u_1} {K : Type u_2} [inst : Field K] [CharZero K] (s : Finset ι)
+  (P : ι → RatFunc K) (A : ι → ℕ → K),
+  ∃ Q,
+    (∀ᶠ (n : ℕ) in Filter.atTop,
+        ∀ t ⊆ s,
+          ∑ i ∈ t, Polynomial.eval (↑n) (Q i) * A i n = 0 ↔
+            ∑ i ∈ t, RatFunc.eval (RingHom.id K) (↑n) (P i) * A i n = 0) ∧
+      ∀ t ⊆ s, ∑ i ∈ t, Q i = 0 ↔ ∑ i ∈ t, P i = 0
+'Martin.clear_ratFunc_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.constant_term_grouping_ratFunc : ∀ {ι : Type u_1} {D : ι → Type u_2} (s : Finset ι)
+  (Φ b : (i : ι) → Martin.Laurent (D i)) (k : ι → ℕ) (P : ι → RatFunc ℚ),
+  (∀ᶠ (n : ℕ) in Filter.atTop,
+      ∑ i ∈ s, RatFunc.eval (RingHom.id ℚ) (↑n) (P i) * Martin.ct (b i * Φ i ^ (n - k i)) = 0) →
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      ∀ (z : ℕ → ℚ),
+        ∑ i ∈ s with Martin.moments (Φ i) = z,
+            RatFunc.eval (RingHom.id ℚ) (↑n) (P i) * Martin.ct (b i * Φ i ^ (n - k i)) =
+          0
+'Martin.constant_term_grouping_ratFunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin.sample_one : ∀ (c : ℕ → ℚ), Martin.sample 1 c = c
+'Martin.sample_one' depends on axioms: [propext, Quot.sound]
+@Martin.eventually_eval_ne_zero : ∀ {P : Polynomial ℚ}, P ≠ 0 → ∀ᶠ (n : ℕ) in Filter.atTop, Polynomial.eval (↑n) P ≠ 0
+'Martin.eventually_eval_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.eval_sum_moments : ∀ {ι : Type u_1} {s : Finset ι} {C : ι → ℕ → ℚ} {z : ℕ → ℚ},
+  (∀ i ∈ s, C i = z) →
+    ∀ (P : ι → Polynomial ℚ) (n : ℕ),
+      ∑ i ∈ s, Polynomial.eval (↑n) (P i) * C i n = Polynomial.eval (↑n) (∑ i ∈ s, P i) * z n
+'Martin.eval_sum_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.factorial_moment_cancellation : ∀ {ι : Type u_1} {D : ι → Type u_2} (s : Finset ι)
+  (Φ : (i : ι) → Martin.Laurent (D i)) (d : ι → ℕ) (P : ι → Polynomial ℚ),
+  (∀ᶠ (n : ℕ) in Filter.atTop,
+      ∑ i ∈ s, ↑n.factorial ^ d i * (Polynomial.eval (↑n) (P i) * Martin.moments (Φ i) n) = 0) →
+    ∀ (e : ℕ) (z : ℕ → ℚ), (∃ m, 0 < m ∧ z m ≠ 0) → ∑ i ∈ s with d i = e ∧ Martin.moments (Φ i) = z, P i = 0
+'Martin.factorial_moment_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.factorial_moment_independence : ∀ {ι : Type u_1} {D : ι → Type u_2} (s : Finset ι)
+  (Φ : (i : ι) → Martin.Laurent (D i)) (d : ι → ℕ) (P : ι → RatFunc ℚ),
+  Set.InjOn (fun i => (d i, Martin.moments (Φ i))) ↑s →
+    (∀ i ∈ s, ∃ m, 0 < m ∧ Martin.moments (Φ i) m ≠ 0) →
+      (∀ᶠ (n : ℕ) in Filter.atTop,
+          ∑ i ∈ s, RatFunc.eval (RingHom.id ℚ) (↑n) (P i) * (↑n.factorial ^ d i * Martin.moments (Φ i) n) = 0) →
+        ∀ i ∈ s, P i = 0
+'Martin.factorial_moment_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.SplitsFrom.insert_power_progression : ∀ {N : ℕ} {ι : Type u_1} (s : Finset ι) (F C : ι → ℕ → ℚ) (q a : ℕ),
+  0 < q →
+    (∀ i ∈ s, Martin.SplitsFrom N (F i) (C i)) →
+      (∀ (n : ℕ), N ≤ n → n ≡ a [MOD q] → ∑ i ∈ s, F i n = 0) →
+        ∀ (r : ℕ), N ≤ r → r ≡ a [MOD q] → ∀ (m : ℕ), ∑ i ∈ s, F i r * C i m ^ q = 0
+'Martin.SplitsFrom.insert_power_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.SplitsFrom.group_power_progression : ∀ {N : ℕ} {ι : Type u_1} (s : Finset ι) (F C : ι → ℕ → ℚ) (q a : ℕ),
+  0 < q →
+    (∀ i ∈ s, Martin.SplitsFrom N (F i) (C i)) →
+      (∀ (n : ℕ), N ≤ n → n ≡ a [MOD q] → ∑ i ∈ s, F i n = 0) →
+        ∀ (z : ℕ → ℚ) (n : ℕ), N ≤ n → n ≡ a [MOD q] → ∑ i ∈ s with (fun m => C i m ^ q) = z, F i n = 0
+'Martin.SplitsFrom.group_power_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.SplitsFrom.group_progression : ∀ {N : ℕ} {ι : Type u_1} (s : Finset ι) (F C : ι → ℕ → ℚ) (q a : ℕ),
+  0 < q →
+    (∀ i ∈ s, Martin.SplitsFrom N (F i) (C i)) →
+      (∀ i ∈ s, ∀ (m : ℕ), 0 ≤ C i m) →
+        (∀ (n : ℕ), N ≤ n → n ≡ a [MOD q] → ∑ i ∈ s, F i n = 0) →
+          ∀ (z : ℕ → ℚ) (n : ℕ), N ≤ n → n ≡ a [MOD q] → ∑ i ∈ s with C i = z, F i n = 0
+'Martin.SplitsFrom.group_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.SplitsFrom.group_odd_progression : ∀ {N : ℕ} {ι : Type u_1} (s : Finset ι) (F C : ι → ℕ → ℚ) (q a : ℕ),
+  Odd q →
+    (∀ i ∈ s, Martin.SplitsFrom N (F i) (C i)) →
+      (∀ (n : ℕ), N ≤ n → n ≡ a [MOD q] → ∑ i ∈ s, F i n = 0) →
+        ∀ (z : ℕ → ℚ) (n : ℕ), N ≤ n → n ≡ a [MOD q] → ∑ i ∈ s with C i = z, F i n = 0
+'Martin.SplitsFrom.group_odd_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.factorial_pow_le_martinTerm : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E]
+  (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (r : ℕ),
+      r.factorial ^ (2 * (G.vertexSet.ncard - 3)) ≤
+        ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (G.deleteVerts {↑v}) r
+'Martin.factorial_pow_le_martinTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martinTerm_le_factorial_pow_mul : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E]
+  (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (r : ℕ),
+      ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (G.deleteVerts {↑v}) r ≤
+        r.factorial ^ (2 * (G.vertexSet.ncard - 3)) * Nat.card (Martin.Tree (G.deleteVerts {↑v})) ^ (2 * r)
+'Martin.martinTerm_le_factorial_pow_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martinTerm_eventually_lt : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] {V' : Type u_3}
+  {E' : Type u_4} [inst_2 : Finite V'] [inst_3 : Finite E'] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (K : Graph V' E'),
+      ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion K →
+        ∀ (w : ↑K.vertexSet),
+          G.vertexSet.ncard < K.vertexSet.ncard →
+            ∀ᶠ (r : ℕ) in Filter.atTop,
+              ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (G.deleteVerts {↑v}) r <
+                ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (K.deleteVerts {↑w}) r
+'Martin.martinTerm_eventually_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.vertex_eq_of_infinite_martinTerm_eq : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E]
+  {V' : Type u_3} {E' : Type u_4} [inst_2 : Finite V'] [inst_3 : Finite E'] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (K : Graph V' E'),
+      ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion K →
+        ∀ (w : ↑K.vertexSet),
+          {r |
+                ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (G.deleteVerts {↑v}) r =
+                  ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (K.deleteVerts {↑w}) r}.Infinite →
+            G.vertexSet.ncard = K.vertexSet.ncard
+'Martin.vertex_eq_of_infinite_martinTerm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.SplitsFrom.signatures_eq_of_progression : ∀ {N : ℕ} {f g c d : ℕ → ℚ},
+  Martin.SplitsFrom N f c →
+    Martin.SplitsFrom N g d →
+      (∀ (m : ℕ), 0 ≤ c m) →
+        (∀ (m : ℕ), 0 ≤ d m) →
+          ∀ (q a : ℕ),
+            0 < q → (∀ (n : ℕ), N ≤ n → n ≡ a [MOD q] → f n = g n) → (∃ n, N ≤ n ∧ n ≡ a [MOD q] ∧ f n ≠ 0) → c = d
+'Martin.SplitsFrom.signatures_eq_of_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.moments_eq_of_progression : ∀ {σ : Type u_1} {τ : Type u_2} (f : Martin.Laurent σ) (g : Martin.Laurent τ),
+  (∀ (m : ℕ), 0 < Martin.moments f m) →
+    (∀ (m : ℕ), 0 < Martin.moments g m) →
+      ∀ (q a : ℕ),
+        0 < q →
+          (∀ᶠ (n : ℕ) in Filter.atTop, n ≡ a [MOD q] → Martin.moments f n = Martin.moments g n) →
+            Martin.moments f = Martin.moments g
+'Martin.moments_eq_of_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_progression : ∀ {V₁ : Type u_1} {E₁ : Type u_2} {V₂ : Type u_3} {E₂ : Type u_4} [inst : Finite V₁]
+  [inst_1 : Finite E₁] [inst_2 : Finite V₂] [inst_3 : Finite E₂] (G : Graph V₁ E₁),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (K : Graph V₂ E₂),
+      ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion K →
+        ∀ (w : ↑K.vertexSet) (q a : ℕ),
+          0 < q →
+            (∀ᶠ (n : ℕ) in Filter.atTop,
+                n ≡ a [MOD q] →
+                  ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (G.deleteVerts {↑v}) n =
+                    ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (K.deleteVerts {↑w}) n) →
+              G.vertexSet.ncard = K.vertexSet.ncard ∧
+                Martin.moments (Martin.phi (G.deleteVerts {↑v})) = Martin.moments (Martin.phi (K.deleteVerts {↑w})) ∧
+                  ∀ (r : ℕ),
+                    ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (G.deleteVerts {↑v}) r =
+                      ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (K.deleteVerts {↑w}) r
+'Martin.martin_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.sample_moments_inj : ∀ {σ : Type u_1} {τ : Type u_2} {f : Martin.Laurent σ} {g : Martin.Laurent τ},
+  (∀ (n : ℕ), 0 < Martin.moments f n) →
+    (∀ (n : ℕ), 0 < Martin.moments g n) →
+      ∀ {q : ℕ},
+        0 < q →
+          Martin.sample q (Martin.moments f) = Martin.sample q (Martin.moments g) → Martin.moments f = Martin.moments g
+'Martin.sample_moments_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.factorial_grouping_progression : ∀ {ι : Type u_1} {D : ι → Type u_2} (s : Finset ι)
+  (Φ b : (i : ι) → Martin.Laurent (D i)) (k d : ι → ℕ) (P : ι → Polynomial ℚ),
+  (∀ i ∈ s, ∀ (n : ℕ), 0 < Martin.moments (Φ i) n) →
+    ∀ (q a : ℕ),
+      0 < q →
+        (∀ᶠ (n : ℕ) in Filter.atTop,
+            n ≡ a [MOD q] → ∑ i ∈ s, ↑n.factorial ^ d i * Martin.term (Φ i) (b i) (k i) (P i) n = 0) →
+          ∀ (e : ℕ) (z : ℕ → ℚ) (r : ℕ),
+            (∀ i ∈ s, k i ≤ r) →
+              r ≡ a [MOD q] → ∑ i ∈ s with d i = e ∧ Martin.moments (Φ i) = z, Martin.term (Φ i) (b i) (k i) (P i) r = 0
+'Martin.factorial_grouping_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.positive_moment_cancellation : ∀ {ι : Type u_1} {D : ι → Type u_2} (s : Finset ι)
+  (Φ : (i : ι) → Martin.Laurent (D i)) (d : ι → ℕ) (P : ι → Polynomial ℚ),
+  (∀ i ∈ s, ∀ (n : ℕ), 0 < Martin.moments (Φ i) n) →
+    ∀ (q a : ℕ),
+      0 < q →
+        (∀ᶠ (n : ℕ) in Filter.atTop,
+            n ≡ a [MOD q] → ∑ i ∈ s, ↑n.factorial ^ d i * (Polynomial.eval (↑n) (P i) * Martin.moments (Φ i) n) = 0) →
+          ∀ (e : ℕ) (z : ℕ → ℚ), ∑ i ∈ s with d i = e ∧ Martin.moments (Φ i) = z, P i = 0
+'Martin.positive_moment_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.sequence_cancel : ∀ {ι : Type u_1} {α : Type u_2} (s : Finset ι) (A : ι → ℕ → α) (v : α → ℚ)
+  (P : ι → Polynomial ℚ),
+  (∀ (z : ℕ → α), ∑ i ∈ s with A i = z, P i = 0) → ∀ (n : ℕ), ∑ i ∈ s, Polynomial.eval (↑n) (P i) * v (A i n) = 0
+'Martin.sequence_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_polynomial_relation : ∀ {ι : Type u_1} {V : ι → Type u_2} {E : ι → Type u_3}
+  [inst : ∀ (i : ι), Finite (V i)] [inst_1 : ∀ (i : ι), Finite (E i)] (s : Finset ι) (G : (i : ι) → Graph (V i) (E i)),
+  (∀ i ∈ s, ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion (G i)) →
+    ∀ (v : (i : ι) → ↑(G i).vertexSet) (P : ι → Polynomial ℚ) (q a : ℕ),
+      0 < q →
+        ((∀ᶠ (n : ℕ) in Filter.atTop,
+            n ≡ a [MOD q] →
+              ∑ i ∈ s,
+                  Polynomial.eval (↑n) (P i) *
+                    ↑(ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm ((G i).deleteVerts {↑(v i)}) n) =
+                0) ↔
+          ∀ (z : ℕ → ℕ),
+            ∑ i ∈ s with ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm ((G i).deleteVerts {↑(v i)}) = z,
+                P i =
+              0)
+'Martin.martin_polynomial_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_rational_relation : ∀ {ι : Type u_1} {V : ι → Type u_2} {E : ι → Type u_3}
+  [inst : ∀ (i : ι), Finite (V i)] [inst_1 : ∀ (i : ι), Finite (E i)] (s : Finset ι) (G : (i : ι) → Graph (V i) (E i)),
+  (∀ i ∈ s, ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion (G i)) →
+    ∀ (v : (i : ι) → ↑(G i).vertexSet) (P : ι → RatFunc ℚ) (q a : ℕ),
+      0 < q →
+        ((∀ᶠ (n : ℕ) in Filter.atTop,
+            n ≡ a [MOD q] →
+              ∑ i ∈ s,
+                  RatFunc.eval (RingHom.id ℚ) (↑n) (P i) *
+                    ↑(ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm ((G i).deleteVerts {↑(v i)}) n) =
+                0) ↔
+          ∀ (z : ℕ → ℕ),
+            ∑ i ∈ s with ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm ((G i).deleteVerts {↑(v i)}) = z,
+                P i =
+              0)
+'Martin.martin_rational_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_independence : ∀ {ι : Type u_1} {V : ι → Type u_2} {E : ι → Type u_3} [inst : ∀ (i : ι), Finite (V i)]
+  [inst_1 : ∀ (i : ι), Finite (E i)] (s : Finset ι) (G : (i : ι) → Graph (V i) (E i)),
+  (∀ i ∈ s, ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion (G i)) →
+    ∀ (v : (i : ι) → ↑(G i).vertexSet) (P : ι → RatFunc ℚ) (q a : ℕ),
+      0 < q →
+        (∀ i ∈ s,
+            ∀ j ∈ s,
+              i ≠ j →
+                ∃ r,
+                  1 ≤ r ∧
+                    ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm ((G i).deleteVerts {↑(v i)}) r ≠
+                      ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm ((G j).deleteVerts {↑(v j)}) r) →
+          (∀ᶠ (n : ℕ) in Filter.atTop,
+              n ≡ a [MOD q] →
+                ∑ i ∈ s,
+                    RatFunc.eval (RingHom.id ℚ) (↑n) (P i) *
+                      ↑(ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm ((G i).deleteVerts {↑(v i)}) n) =
+                  0) →
+            ∀ i ∈ s, P i = 0
+'Martin.martin_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.block : {V : Type u_1} →
+  {E : Type u_2} → {I : Type u_3} → [Finite E] → (H : Graph V E) → (↑H.edgeSet → I) → I → Finset E
+'Martin.Deletion.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.mem_block : ∀ {V : Type u_1} {E : Type u_2} {I : Type u_3} [inst : Finite E] (H : Graph V E)
+  (c : ↑H.edgeSet → I) (i : I) (e : E), e ∈ Martin.Deletion.block H c i ↔ ∃ (he : e ∈ H.edgeSet), c ⟨e, he⟩ = i
+'Martin.Deletion.mem_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.Valid : {V : Type u_1} →
+  {E : Type u_2} → {I : Type u_3} → [Finite V] → [Finite E] → (H : Graph V E) → (↑H.edgeSet → I) → Prop
+'Martin.Deletion.Valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.Start : {V : Type u_1} →
+  {E : Type u_2} → {U : Type u_3} → (H : Graph V E) → (U → V) → (↑H.edgeSet → U) → Prop
+'Martin.Deletion.Start' does not depend on any axioms
+@Martin.Deletion.Slots : {A : Type u_1} → {U : Type u_2} → {I : Type u_3} → (A → U) → (A → I) → Prop
+'Martin.Deletion.Slots' does not depend on any axioms
+@Martin.Deletion.EqualEnds : {U : Type u_1} → {W : Type u_2} → {I : Type u_3} → (W → U) → (W → U) → Set (W × I) → Prop
+'Martin.Deletion.EqualEnds' does not depend on any axioms
+@Martin.Deletion.Forces : {A : Type u_1} → {W : Type u_2} → {I : Type u_3} → (W → A) → (A → I) → Set (W × I) → Prop
+'Martin.Deletion.Forces' does not depend on any axioms
+@Martin.Deletion.Acyclic : {A : Type u_1} →
+  {U : Type u_2} → {W : Type u_3} → {I : Type u_4} → (W → A) → (W → U) → (W → U) → (A → I) → Prop
+'Martin.Deletion.Acyclic' does not depend on any axioms
+@Martin.Deletion.ways : {A : Type u_1} → {U : Type u_2} → {W : Type u_3} → Type u_4 → (A → U) → (W → A) → (W → U) → ℕ
+'Martin.Deletion.ways' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.load : {A : Type u_1} → {U : Type u_2} → (A → U) → U → ℕ
+'Martin.Deletion.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.Side : {V : Type u_1} →
+  {E : Type u_2} →
+    {U : Type u_3} →
+      {W : Type u_4} →
+        {Ω : Type u_5} → (H : Graph V E) → V → (U → V) → (W → ↑H.edgeSet) → (Ω → ↑H.edgeSet → U) → (Ω → W → U) → Prop
+'Martin.Deletion.Side' does not depend on any axioms
+@Martin.Deletion.tree_iff_unique : ∀ {V : Type u_1} {E : Type u_2} {U : Type u_3} [inst : Finite V] [Finite E]
+  [Finite U] (H : Graph V E) (ρ : V) (x : U → V),
+  ρ ∈ H.vertexSet →
+    Function.Injective x →
+      Set.range x = H.vertexSet \ {ρ} →
+        (∀ (e : E) (v : V), ¬H.IsLink e v v) →
+          ∀ (T : Finset E),
+            ↑T ⊆ H.edgeSet →
+              (ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsSpanningTree H T ↔
+                ∃! f, Function.Bijective f ∧ ∀ (e : ↥T), H.Inc (↑e) (x (f e)))
+'Martin.Deletion.tree_iff_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.colorEquiv : {V : Type u_1} →
+  {E : Type u_2} →
+    [inst : Finite V] →
+      [inst_1 : Finite E] → (H : Graph V E) → (n : ℕ) → { c // Martin.Deletion.Valid H c } ≃ Martin.TreeAssignment H n
+'Martin.Deletion.colorEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.card_valid : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (H : Graph V E)
+  (n : ℕ), Nat.card (Martin.TreeAssignment H n) = Nat.card { c // Martin.Deletion.Valid H c }
+'Martin.Deletion.card_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.unique_start_iff_blockwise : ∀ {V : Type u_1} {E : Type u_2} {U : Type u_3} {I : Type u_4}
+  [inst : Finite E] (H : Graph V E) (c : ↑H.edgeSet → I) (x : U → V),
+  (∃! s, Martin.Deletion.Start H x s ∧ Martin.Deletion.Slots s c) ↔
+    ∀ (i : I), ∃! f, Function.Bijective f ∧ ∀ (e : ↥(Martin.Deletion.block H c i)), H.Inc (↑e) (x (f e))
+'Martin.Deletion.unique_start_iff_blockwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.valid_iff_unique : ∀ {V : Type u_1} {E : Type u_2} {U : Type u_3} {I : Type u_4} [inst : Finite V]
+  [inst_1 : Finite E] [Finite U] (H : Graph V E) (ρ : V) (x : U → V),
+  ρ ∈ H.vertexSet →
+    Function.Injective x →
+      Set.range x = H.vertexSet \ {ρ} →
+        (∀ (e : E) (v : V), ¬H.IsLink e v v) →
+          ∀ (c : ↑H.edgeSet → I),
+            Martin.Deletion.Valid H c ↔ ∃! s, Martin.Deletion.Start H x s ∧ Martin.Deletion.Slots s c
+'Martin.Deletion.valid_iff_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.Interior : {V : Type u_1} → {E : Type u_2} → Graph V E → V → V → Type u_1
+'Martin.Deletion.Interior' does not depend on any axioms
+@Martin.Deletion.Shared : {V : Type u_1} → {E : Type u_2} → Graph V E → V → V → Type u_2
+'Martin.Deletion.Shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.leftEdge : {V : Type u_1} →
+  {E : Type u_2} → (G : Graph V E) → (v w : V) → Martin.Deletion.Shared G v w → ↑(G.deleteVerts {v}).edgeSet
+'Martin.Deletion.leftEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.rightEdge : {V : Type u_1} →
+  {E : Type u_2} → (G : Graph V E) → (v w : V) → Martin.Deletion.Shared G v w → ↑(G.deleteVerts {w}).edgeSet
+'Martin.Deletion.rightEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.Choice : {V : Type u_1} → {E : Type u_2} → Graph V E → V → V → Type (max u_2 u_1)
+'Martin.Deletion.Choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.load_add_load : ∀ {V : Type u_1} {E : Type u_2} [Finite V] [Finite E] (G : Graph V E) (v w : V),
+  v ≠ w →
+    ∀ (S : Martin.Deletion.Choice G v w → ↑(G.deleteVerts {v}).edgeSet → Martin.Deletion.Interior G v w)
+      (T : Martin.Deletion.Choice G v w → ↑(G.deleteVerts {w}).edgeSet → Martin.Deletion.Interior G v w),
+      (Martin.Deletion.Side (G.deleteVerts {v}) w Subtype.val (Martin.Deletion.leftEdge G v w) S fun d =>
+          T d ∘ Martin.Deletion.rightEdge G v w) →
+        (Martin.Deletion.Side (G.deleteVerts {w}) v Subtype.val (Martin.Deletion.rightEdge G v w) T fun d =>
+            S d ∘ Martin.Deletion.leftEdge G v w) →
+          ∀ (d : Martin.Deletion.Choice G v w) (u : Martin.Deletion.Interior G v w),
+            Martin.Deletion.load (S d) u + Martin.Deletion.load (T d) u = (Graph.incidenceSet ↑u).ncard
+'Martin.Deletion.load_add_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.exists_sides : ∀ {V : Type u_1} {E : Type u_2} [Finite V] [Finite E] (G : Graph V E) (v w : V),
+  v ∈ G.vertexSet →
+    w ∈ G.vertexSet →
+      v ≠ w →
+        (∀ (e : E) (x : V), ¬G.IsLink e x x) →
+          ∃ S T,
+            (Martin.Deletion.Side (G.deleteVerts {v}) w Subtype.val (Martin.Deletion.leftEdge G v w) S fun d =>
+                T d ∘ Martin.Deletion.rightEdge G v w) ∧
+              Martin.Deletion.Side (G.deleteVerts {w}) v Subtype.val (Martin.Deletion.rightEdge G v w) T fun d =>
+                S d ∘ Martin.Deletion.leftEdge G v w
+'Martin.Deletion.exists_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.extend : ∀ {A : Type u_1} {B : Type u_2} {T : Type u_3} {U : Type u_4} [Finite A] [Finite B] [Finite T]
+  [Finite U] (s : A → U) (t : B → U) (i : T → A) (j : T → B),
+  Function.Injective i →
+    Function.Injective j →
+      (∀ (u : U), Martin.Deletion.load s u = Martin.Deletion.load t u) →
+        (∀ (u : U), Martin.Deletion.load (s ∘ i) u = Martin.Deletion.load (t ∘ j) u) →
+          ∃ e, (∀ (z : T), e (i z) = j z) ∧ ∀ a ∉ Set.range i, t (e a) = s a
+'Martin.Deletion.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.forced_card : ∀ {A : Type u_1} {B : Type u_2} {W : Type u_3} {U : Type u_4} {I : Type u_5} [Finite A]
+  [Finite B] [Finite W] [Finite U] [Finite I] (s : A → U) (t : B → U) (j : W → A) (l : W → B),
+  Function.Injective j →
+    Function.Injective l →
+      (∀ (u : U), Martin.Deletion.load s u + Martin.Deletion.load t u = 2 * Nat.card I) →
+        ∀ (F : Set (W × I)),
+          Martin.Deletion.EqualEnds (s ∘ j) (t ∘ l) F →
+            Nat.card { c // Martin.Deletion.Slots s c ∧ Martin.Deletion.Forces j c F } =
+              Nat.card { c // Martin.Deletion.Slots t c ∧ Martin.Deletion.Forces l c F }
+'Martin.Deletion.forced_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.ways_eq_of_forced : ∀ {A : Type u_1} {B : Type u_2} {W : Type u_3} {U : Type u_4} (I : Type u_5)
+  [Finite I] [Finite A] [Finite B] [Finite W] (s : A → U) (t : B → U) (j : W → A) (l : W → B),
+  (∀ (F : Set (W × I)),
+      Martin.Deletion.EqualEnds (s ∘ j) (t ∘ l) F →
+        Nat.card { c // Martin.Deletion.Slots s c ∧ Martin.Deletion.Forces j c F } =
+          Nat.card { c // Martin.Deletion.Slots t c ∧ Martin.Deletion.Forces l c F }) →
+    Martin.Deletion.ways I s j (t ∘ l) = Martin.Deletion.ways I t l (s ∘ j)
+'Martin.Deletion.ways_eq_of_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin.Deletion.ways_eq : ∀ (I : Type u_1) [Finite I] {A : Type u_2} {B : Type u_3} {W : Type u_4} {U : Type u_5}
+  [Finite A] [Finite B] [Finite W] [Finite U] (s : A → U) (t : B → U) (j : W → A) (l : W → B),
+  Function.Injective j →
+    Function.Injective l →
+      (∀ (u : U), Martin.Deletion.load s u + Martin.Deletion.load t u = 2 * Nat.card I) →
+        Martin.Deletion.ways I s j (t ∘ l) = Martin.Deletion.ways I t l (s ∘ j)
+'Martin.Deletion.ways_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.Side.acyclic_iff_unique : ∀ {V : Type u_1} {E : Type u_2} {U : Type u_3} {I : Type u_4} {W : Type u_5}
+  {Ω : Type u_6} {H : Graph V E} {ρ : V} {x : U → V} {j : W → ↑H.edgeSet} {S : Ω → ↑H.edgeSet → U} {opp : Ω → W → U}
+  [Finite E] [Finite U] [Finite I] [Finite W],
+  Martin.Deletion.Side H ρ x j S opp →
+    ∀ (d : Ω) (c : ↑H.edgeSet → I),
+      Martin.Deletion.Slots (S d) c →
+        (Martin.Deletion.Acyclic j (S d ∘ j) (opp d) c ↔
+          ∀ (s : ↑H.edgeSet → U), Martin.Deletion.Start H x s → Martin.Deletion.Slots s c → S d = s)
+'Martin.Deletion.Side.acyclic_iff_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.Side.sum_ways : ∀ {V : Type u_1} {E : Type u_2} {U : Type u_3} {W : Type u_4} {Ω : Type u_5} [Finite E]
+  [Finite U] [Finite W] [inst : Fintype Ω] {H : Graph V E} {ρ : V} {x : U → V} {j : W → ↑H.edgeSet}
+  {S : Ω → ↑H.edgeSet → U} {opp : Ω → W → U},
+  Martin.Deletion.Side H ρ x j S opp →
+    ∀ (I : Type u_6) [Finite I],
+      Nat.card { c // ∃! s, Martin.Deletion.Start H x s ∧ Martin.Deletion.Slots s c } =
+        ∑ d, Martin.Deletion.ways I (S d) j (opp d)
+'Martin.Deletion.Side.sum_ways' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.Side.count : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [Finite E] {U : Type u_3} {W : Type u_4}
+  {Ω : Type u_5} [Finite U] [Finite W] [inst_4 : Fintype Ω] {H : Graph V E} {ρ : V} {x : U → V} {j : W → ↑H.edgeSet}
+  {S : Ω → ↑H.edgeSet → U} {opp : Ω → W → U},
+  Martin.Deletion.Side H ρ x j S opp →
+    ∀ (k : ℕ), Nat.card (Martin.TreeAssignment H k) = ∑ d, Martin.Deletion.ways (Fin k) (S d) j (opp d)
+'Martin.Deletion.Side.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.assignment_eq_of_interior_degree : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [Finite E]
+  (G : Graph V E) (k : ℕ) (v w : ↑G.vertexSet),
+  (∀ (e : E) (x : V), ¬G.IsLink e x x) →
+    (∀ x ∈ G.vertexSet, x ≠ ↑v → x ≠ ↑w → (Graph.incidenceSet x).ncard = 2 * k) →
+      Nat.card (Martin.TreeAssignment (G.deleteVerts {↑v}) k) = Nat.card (Martin.TreeAssignment (G.deleteVerts {↑w}) k)
+'Martin.Deletion.assignment_eq_of_interior_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.parallel_delete : ∀ {V : Type u_1} {E : Type u_2} (G : Graph V E) (S : Set V) (r : ℕ),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.parallelCopies (G.deleteVerts S) r =
+    (ResearchAtlas.Atlas0025MartinSequenceCompleteness.parallelCopies G r).deleteVerts S
+'Martin.Deletion.parallel_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.incidence_copies : ∀ {V : Type u_1} {E : Type u_2} (G : Graph V E) (v : V) (r : ℕ),
+  (Graph.incidenceSet v).ncard = (Graph.incidenceSet v).ncard * r
+'Martin.Deletion.incidence_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.loop_copies : ∀ {V : Type u_1} {E : Type u_2} (G : Graph V E) (v : V) (r : ℕ),
+  (Graph.loopSet v).ncard = (Graph.loopSet v).ncard * r
+'Martin.Deletion.loop_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.regular_copies : ∀ {V : Type u_1} {E : Type u_2} (G : Graph V E) (k r : ℕ),
+  (∀ u ∈ G.vertexSet, (Graph.incidenceSet u).ncard + (Graph.loopSet u).ncard = 2 * k) →
+    ∀ u ∈ (ResearchAtlas.Atlas0025MartinSequenceCompleteness.parallelCopies G r).vertexSet,
+      (Graph.incidenceSet u).ncard + (Graph.loopSet u).ncard = 2 * (k * r)
+'Martin.Deletion.regular_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.martin_as_partition : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E]
+  (G : Graph V E) (v : V) (r : ℕ),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (G.deleteVerts {v}) r =
+    Nat.card
+      (Martin.TreePartition ((ResearchAtlas.Atlas0025MartinSequenceCompleteness.parallelCopies G r).deleteVerts {v})
+        (2 * r))
+'Martin.Deletion.martin_as_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.assignment_edge_count : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] (H : Graph V E) (k : ℕ)
+  (T : Martin.TreeAssignment H k), H.edgeSet.ncard + k = k * H.vertexSet.ncard
+'Martin.Deletion.assignment_edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.assignment_loopless : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] (H : Graph V E) (k : ℕ)
+  (T : Martin.TreeAssignment H k) (e : E) (x : V), ¬H.IsLink e x x
+'Martin.Deletion.assignment_loopless' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.Deletion.assignment_zero_of_loop : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [Finite E] (G : Graph V E)
+  (k : ℕ),
+  (∀ u ∈ G.vertexSet, (Graph.incidenceSet u).ncard + (Graph.loopSet u).ncard = 2 * k) →
+    ∀ (v : ↑G.vertexSet), (∃ e x, G.IsLink e x x) → Nat.card (Martin.TreeAssignment (G.deleteVerts {↑v}) k) = 0
+'Martin.Deletion.assignment_zero_of_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.tree_assignment_deletion_eq : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [Finite E] (G : Graph V E)
+  (k : ℕ),
+  (∀ u ∈ G.vertexSet, (Graph.incidenceSet u).ncard + (Graph.loopSet u).ncard = 2 * k) →
+    ∀ (v w : ↑G.vertexSet),
+      Nat.card (Martin.TreeAssignment (G.deleteVerts {↑v}) k) = Nat.card (Martin.TreeAssignment (G.deleteVerts {↑w}) k)
+'Martin.tree_assignment_deletion_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.tree_partition_deletion_eq : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [Finite E] (G : Graph V E)
+  (k : ℕ),
+  3 ≤ G.vertexSet.ncard →
+    (∀ u ∈ G.vertexSet, (Graph.incidenceSet u).ncard + (Graph.loopSet u).ncard = 2 * k) →
+      ∀ (v w : ↑G.vertexSet),
+        Nat.card (Martin.TreePartition (G.deleteVerts {↑v}) k) = Nat.card (Martin.TreePartition (G.deleteVerts {↑w}) k)
+'Martin.tree_partition_deletion_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_deletion_eq : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (G : Graph V E),
+  3 ≤ G.vertexSet.ncard →
+    (∀ u ∈ G.vertexSet, (Graph.incidenceSet u).ncard + (Graph.loopSet u).ncard = 4) →
+      ∀ (v w : ↑G.vertexSet),
+        ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (G.deleteVerts {↑v}) =
+          ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (G.deleteVerts {↑w})
+'Martin.martin_deletion_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.chart_deletion_eq : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v w : ↑G.vertexSet) (e : ↑(G.deleteVerts {↑v}).edgeSet) (d : ↑(G.deleteVerts {↑w}).edgeSet),
+      Martin.moments (Martin.phiChart (G.deleteVerts {↑v}) e) = Martin.moments (Martin.phiChart (G.deleteVerts {↑w}) d)
+'Martin.chart_deletion_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.moments_chart_pos : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (e : ↑(G.deleteVerts {↑v}).edgeSet) (m : ℕ),
+      0 < Martin.moments (Martin.phiChart (G.deleteVerts {↑v}) e) m
+'Martin.moments_chart_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_function_iff_chart : ∀ {V : Type u_1} {E : Type u_2} {W : Type u_3} {D : Type u_4} [inst : Finite V]
+  [inst_1 : Finite E] [inst_2 : Finite W] [inst_3 : Finite D] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (e : ↑(G.deleteVerts {↑v}).edgeSet) (K : Graph W D),
+      ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion K →
+        ∀ (w : ↑K.vertexSet) (f : ↑(K.deleteVerts {↑w}).edgeSet),
+          ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (G.deleteVerts {↑v}) =
+              ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (K.deleteVerts {↑w}) ↔
+            Martin.moments (Martin.phiChart (G.deleteVerts {↑v}) e) =
+              Martin.moments (Martin.phiChart (K.deleteVerts {↑w}) f)
+'Martin.martin_function_iff_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_iff_chart_progression : ∀ {V : Type u_1} {E : Type u_2} {W : Type u_3} {D : Type u_4} [inst : Finite V]
+  [inst_1 : Finite E] [inst_2 : Finite W] [inst_3 : Finite D] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet) (e : ↑(G.deleteVerts {↑v}).edgeSet) (K : Graph W D),
+      ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion K →
+        ∀ (w : ↑K.vertexSet) (f : ↑(K.deleteVerts {↑w}).edgeSet) (q a : ℕ),
+          0 < q →
+            ((∀ (r : ℕ),
+                1 ≤ r →
+                  ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (G.deleteVerts {↑v}) r =
+                    ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (K.deleteVerts {↑w}) r) ↔
+              ∀ᶠ (n : ℕ) in Filter.atTop,
+                n ≡ a [MOD q] →
+                  Martin.moments (Martin.phiChart (G.deleteVerts {↑v}) e) n =
+                    Martin.moments (Martin.phiChart (K.deleteVerts {↑w}) f) n)
+'Martin.martin_iff_chart_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_chart_grouping : ∀ {ι : Type u_1} {V : ι → Type u_2} {E : ι → Type u_3} [inst : ∀ (i : ι), Finite (V i)]
+  [inst_1 : ∀ (i : ι), Finite (E i)] (s : Finset ι) (G : (i : ι) → Graph (V i) (E i)),
+  (∀ i ∈ s, ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion (G i)) →
+    ∀ (v : (i : ι) → ↑(G i).vertexSet) (e : (i : ι) → ↑((G i).deleteVerts {↑(v i)}).edgeSet)
+      (b : (i : ι) → Martin.Laurent (Martin.FreeEdge ((G i).deleteVerts {↑(v i)}) (e i))) (k d : ι → ℕ)
+      (P : ι → Polynomial ℚ) (q a : ℕ),
+      0 < q →
+        (∀ᶠ (n : ℕ) in Filter.atTop,
+            n ≡ a [MOD q] →
+              ∑ i ∈ s,
+                  ↑n.factorial ^ d i *
+                    Martin.term (Martin.phiChart ((G i).deleteVerts {↑(v i)}) (e i)) (b i) (k i) (P i) n =
+                0) →
+          ∀ (r : ℕ),
+            (∀ i ∈ s, k i ≤ r) →
+              r ≡ a [MOD q] →
+                ∀ (l : ℕ) (z : ℕ → ℕ),
+                  ∑ i ∈ s with
+                      d i = l ∧
+                        ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm ((G i).deleteVerts {↑(v i)}) = z,
+                      Martin.term (Martin.phiChart ((G i).deleteVerts {↑(v i)}) (e i)) (b i) (k i) (P i) r =
+                    0
+'Martin.martin_chart_grouping' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_chart_grouping_ratFunc : ∀ {ι : Type u_1} {V : ι → Type u_2} {E : ι → Type u_3}
+  [inst : ∀ (i : ι), Finite (V i)] [inst_1 : ∀ (i : ι), Finite (E i)] (s : Finset ι) (G : (i : ι) → Graph (V i) (E i)),
+  (∀ i ∈ s, ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion (G i)) →
+    ∀ (v : (i : ι) → ↑(G i).vertexSet) (e : (i : ι) → ↑((G i).deleteVerts {↑(v i)}).edgeSet)
+      (b : (i : ι) → Martin.Laurent (Martin.FreeEdge ((G i).deleteVerts {↑(v i)}) (e i))) (k : ι → ℕ)
+      (P : ι → RatFunc ℚ),
+      (∀ᶠ (n : ℕ) in Filter.atTop,
+          ∑ i ∈ s,
+              RatFunc.eval (RingHom.id ℚ) (↑n) (P i) *
+                Martin.ct (b i * Martin.phiChart ((G i).deleteVerts {↑(v i)}) (e i) ^ (n - k i)) =
+            0) →
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          ∀ (z : ℕ → ℕ),
+            ∑ i ∈ s with ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm ((G i).deleteVerts {↑(v i)}) = z,
+                RatFunc.eval (RingHom.id ℚ) (↑n) (P i) *
+                  Martin.ct (b i * Martin.phiChart ((G i).deleteVerts {↑(v i)}) (e i) ^ (n - k i)) =
+              0
+'Martin.martin_chart_grouping_ratFunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Martin.log_growth_of_factorial_bounds : ∀ (u : ℕ → ℕ) (k t : ℕ),
+  (∀ (r : ℕ), r.factorial ^ k ≤ u r) →
+    (∀ (r : ℕ), u r ≤ r.factorial ^ k * t ^ (2 * r)) →
+      Filter.Tendsto (fun r => Real.log ↑(u r) / (↑r * Real.log ↑r)) Filter.atTop (nhds ↑k)
+'Martin.log_growth_of_factorial_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_log_growth : ∀ {V : Type u_1} {E : Type u_2} [inst : Finite V] [inst_1 : Finite E] (G : Graph V E),
+  ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion G →
+    ∀ (v : ↑G.vertexSet),
+      Filter.Tendsto
+        (fun r =>
+          Real.log ↑(ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm (G.deleteVerts {↑v}) r) /
+            (↑r * Real.log ↑r))
+        Filter.atTop (nhds (2 * ↑G.vertexSet.ncard - 6))
+'Martin.martin_log_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.constant_term_grouping_field : ∀ {K : Type u_1} [inst : Field K] [CharZero K] {ι : Type u_2} {D : ι → Type u_3}
+  (s : Finset ι) (Φ b : (i : ι) → Martin.Laurent (D i)) (k : ι → ℕ) (P : ι → RatFunc K),
+  (∀ᶠ (n : ℕ) in Filter.atTop,
+      ∑ i ∈ s, RatFunc.eval (RingHom.id K) (↑n) (P i) * ↑(Martin.ct (b i * Φ i ^ (n - k i))) = 0) →
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      ∀ (z : ℕ → ℚ),
+        ∑ i ∈ s with Martin.moments (Φ i) = z,
+            RatFunc.eval (RingHom.id K) (↑n) (P i) * ↑(Martin.ct (b i * Φ i ^ (n - k i))) =
+          0
+'Martin.constant_term_grouping_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_polynomial_relation_field : ∀ {K : Type u_1} [inst : Field K] [CharZero K] {ι : Type u_2}
+  {V : ι → Type u_3} {E : ι → Type u_4} [inst_2 : ∀ (i : ι), Finite (V i)] [inst_3 : ∀ (i : ι), Finite (E i)]
+  (s : Finset ι) (G : (i : ι) → Graph (V i) (E i)),
+  (∀ i ∈ s, ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion (G i)) →
+    ∀ (v : (i : ι) → ↑(G i).vertexSet) (P : ι → Polynomial K) (q a : ℕ),
+      0 < q →
+        ((∀ᶠ (n : ℕ) in Filter.atTop,
+            n ≡ a [MOD q] →
+              ∑ i ∈ s,
+                  Polynomial.eval (↑n) (P i) *
+                    ↑(ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm ((G i).deleteVerts {↑(v i)}) n) =
+                0) ↔
+          ∀ (z : ℕ → ℕ),
+            ∑ i ∈ s with ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm ((G i).deleteVerts {↑(v i)}) = z,
+                P i =
+              0)
+'Martin.martin_polynomial_relation_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Martin.martin_rational_relation_field : ∀ {K : Type u_1} [inst : Field K] [CharZero K] {ι : Type u_2}
+  {V : ι → Type u_3} {E : ι → Type u_4} [inst_2 : ∀ (i : ι), Finite (V i)] [inst_3 : ∀ (i : ι), Finite (E i)]
+  (s : Finset ι) (G : (i : ι) → Graph (V i) (E i)),
+  (∀ i ∈ s, ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion (G i)) →
+    ∀ (v : (i : ι) → ↑(G i).vertexSet) (P : ι → RatFunc K) (q a : ℕ),
+      0 < q →
+        ((∀ᶠ (n : ℕ) in Filter.atTop,
+            n ≡ a [MOD q] →
+              ∑ i ∈ s,
+                  RatFunc.eval (RingHom.id K) (↑n) (P i) *
+                    ↑(ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm ((G i).deleteVerts {↑(v i)}) n) =
+                0) ↔
+          ∀ (z : ℕ → ℕ),
+            ∑ i ∈ s with ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm ((G i).deleteVerts {↑(v i)}) = z,
+                P i =
+              0)
+'Martin.martin_rational_relation_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def Martin.Laurent.{u_1} : Type u_1 → Type (max 0 u_1) :=
+fun σ => AddMonoidAlgebra ℚ (σ → ℤ)
+def Martin.ct.{u_1} : {σ : Type u_1} → Martin.Laurent σ → ℚ :=
+fun {σ} f => f.coeff 0
+def Martin.moments.{u_1} : {σ : Type u_1} → Martin.Laurent σ → ℕ → ℚ :=
+fun {σ} f n => Martin.ct (f ^ n)
+structure Martin.Saddle.Rich.{u_1, u_2} {A : Type u_1} {D : Type u_2} (v : A → D → ℤ) : Prop
+number of parameters: 3
+fields:
+  Martin.Saddle.Rich.zero : ∃ a, v a = 0
+  Martin.Saddle.Rich.pos : ∀ (i : D), ∃ a, v a = Martin.Saddle.axis i
+  Martin.Saddle.Rich.neg : ∀ (i : D), ∃ a, v a = -Martin.Saddle.axis i
+constructor:
+  Martin.Saddle.Rich.mk.{u_1, u_2} {A : Type u_1} {D : Type u_2} {v : A → D → ℤ} (zero : ∃ a, v a = 0)
+    (pos : ∀ (i : D), ∃ a, v a = Martin.Saddle.axis i) (neg : ∀ (i : D), ∃ a, v a = -Martin.Saddle.axis i) :
+    Martin.Saddle.Rich v
+def Martin.Saddle.Small.{u_1, u_2} : {A : Type u_1} → {D : Type u_2} → (A → D → ℤ) → Prop :=
+fun {A} {D} v => ∀ (a : A) (i : D), (v a i).natAbs ≤ 1
+def Martin.Saddle.value.{u_1, u_2} : {A : Type u_1} →
+  {D : Type u_2} → [Fintype D] → [Fintype A] → (A → D → ℤ) → (D → ℝ) → ℝ :=
+fun {A} {D} [Fintype D] [Fintype A] v x => ∑ a, Real.exp (Martin.Saddle.dot x (v a))
+structure Martin.Saddle.Centered.{u_1, u_2} {A : Type u_1} {D : Type u_2} [Fintype A] (v : A → D → ℤ) (p : A → ℝ) : Prop
+number of parameters: 5
+fields:
+  Martin.Saddle.Centered.pos : ∀ (a : A), 0 < p a
+  Martin.Saddle.Centered.total : ∑ a, p a = 1
+  Martin.Saddle.Centered.mean : ∀ (i : D), ∑ a, p a * ↑(v a i) = 0
+constructor:
+  Martin.Saddle.Centered.mk.{u_1, u_2} {A : Type u_1} {D : Type u_2} [Fintype A] {v : A → D → ℤ} {p : A → ℝ}
+    (pos : ∀ (a : A), 0 < p a) (total : ∑ a, p a = 1) (mean : ∀ (i : D), ∑ a, p a * ↑(v a i) = 0) :
+    Martin.Saddle.Centered v p
+def Martin.Saddle.Scale : (ℕ → ℚ) → ℝ → ℕ → Prop :=
+fun a c d =>
+  0 < c ∧
+    ∃ L B,
+      0 < L ∧
+        0 < B ∧
+          ∀ᶠ (t : ℕ) in Filter.atTop, L * c ^ t ^ 2 ≤ ↑t ^ d * ↑(a (t ^ 2)) ∧ ↑t ^ d * ↑(a (t ^ 2)) ≤ B * c ^ t ^ 2
+def ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsShore.{u_1, u_2} : {V : Type u_1} →
+  {E : Type u_2} → Graph V E → Set V → Prop :=
+fun {V} {E} G S => S.Nonempty ∧ S ⊂ G.vertexSet
+def ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsPrimitiveCompletion.{u_1, u_2} : {V : Type u_1} →
+  {E : Type u_2} → [Finite V] → [Finite E] → Graph V E → Prop :=
+fun {V} {E} [Finite V] [Finite E] G =>
+  3 ≤ G.vertexSet.ncard ∧
+    (∀ v ∈ G.vertexSet, (Graph.incidenceSet v).ncard + (Graph.loopSet v).ncard = 4) ∧
+      ∀ (S : Set V),
+        ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsShore G S →
+          4 ≤ (G.edgeCut S).ncard ∧ ((G.edgeCut S).ncard = 4 → S.ncard = 1 ∨ (G.vertexSet \ S).ncard = 1)
+def ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsSpanningTree.{u_1, u_2} : {V : Type u_1} →
+  {E : Type u_2} → [Finite V] → Graph V E → Finset E → Prop :=
+fun {V} {E} [Finite V] G T =>
+  ↑T ⊆ G.edgeSet ∧
+    T.card + 1 = G.vertexSet.ncard ∧
+      ∀ (S : Set V), ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsShore G S → ∃ e ∈ T, e ∈ G.edgeCut S
+def ResearchAtlas.Atlas0025MartinSequenceCompleteness.symanzik.{u_1, u_2} : {V : Type u_1} →
+  {E : Type u_2} → [Finite V] → [Fintype E] → Graph V E → (E → ℝ) → ℝ :=
+fun {V} {E} [Finite V] [Fintype E] H x =>
+  have edges := H.edgeSet.toFinset;
+  ∑ T ∈ edges.powerset with (ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsSpanningTree H) T, ∏ e ∈ edges \ T, x e
+def ResearchAtlas.Atlas0025MartinSequenceCompleteness.period.{u_1, u_2} : {V : Type u_1} →
+  {E : Type u_2} → [Finite V] → [Fintype E] → (H : Graph V E) → ↑H.edgeSet → ℝ :=
+fun {V} {E} [Finite V] [Fintype E] H e₀ =>
+  let Free := { e // e ∈ H.edgeSet ∧ e ≠ ↑e₀ };
+  ∫ (x : Free → ℝ) in {x | ∀ (i : Free), 0 < x i},
+    ((ResearchAtlas.Atlas0025MartinSequenceCompleteness.symanzik H fun e =>
+          if h : e ∈ H.edgeSet ∧ e ≠ ↑e₀ then x ⟨e, h⟩ else 1) ^
+        2)⁻¹
+def ResearchAtlas.Atlas0025MartinSequenceCompleteness.parallelCopies.{u_1, u_2} : {V : Type u_1} →
+  {E : Type u_2} → Graph V E → (r : ℕ) → Graph V (E × Fin r) :=
+fun {V} {E} G r =>
+  { vertexSet := G.vertexSet, IsLink := fun e x y => G.IsLink e.1 x y, isLink_symm := ⋯,
+    eq_or_eq_of_isLink_of_isLink := ⋯, edge_mem_iff_exists_isLink := ⋯, left_mem_of_isLink := ⋯ }
+def ResearchAtlas.Atlas0025MartinSequenceCompleteness.martinTerm.{u_1, u_2} : {V : Type u_1} →
+  {E : Type u_2} → [Finite V] → [Finite E] → Graph V E → ℕ → ℕ :=
+fun {V} {E} [Finite V] [Finite E] decompletion r =>
+  have H := ResearchAtlas.Atlas0025MartinSequenceCompleteness.parallelCopies decompletion r;
+  {P |
+      P.card = 2 * r ∧
+        (∀ T ∈ P, ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsSpanningTree H T) ∧
+          (↑P).PairwiseDisjoint id ∧ ↑(P.biUnion id) = H.edgeSet}.ncard
+@[reducible] def Martin.Tree.{u_1, u_2} : {V : Type u_1} → {E : Type u_2} → [Finite V] → Graph V E → Type (max 0 u_2) :=
+fun {V} {E} [Finite V] H => { T // ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsSpanningTree H T }
+@[reducible] def Martin.Occ.{u_1, u_2} : {V : Type u_1} →
+  {E : Type u_2} → [inst : Finite V] → {H : Graph V E} → {n : ℕ} → (Fin n → Martin.Tree H) → E → Type :=
+fun {V} {E} [Finite V] {H} {n} T e => { i // e ∈ ↑(T i) }
+def Martin.Balanced.{u_1, u_2} : {V : Type u_1} →
+  {E : Type u_2} → [inst : Finite V] → {H : Graph V E} → {r : ℕ} → (Fin (2 * r) → Martin.Tree H) → Prop :=
+fun {V} {E} [Finite V] {H} {r} T => ∀ e ∈ H.edgeSet, Nat.card (Martin.Occ T e) = r
+def Martin.tupleCount.{u_1, u_2} : {V : Type u_1} → {E : Type u_2} → [Finite V] → Graph V E → ℕ → ℕ :=
+fun {V} {E} [Finite V] H r => Nat.card { T // Martin.Balanced T }
+def Martin.Ordered.{u_1, u_2} : {V : Type u_1} →
+  {E : Type u_2} →
+    [inst : Finite V] →
+      {H : Graph V E} →
+        {r : ℕ} →
+          (Fin (2 * r) → Martin.Tree (ResearchAtlas.Atlas0025MartinSequenceCompleteness.parallelCopies H r)) → Prop :=
+fun {V} {E} [Finite V] {H} {r} T => ∀ e ∈ H.edgeSet, ∀ (j : Fin r), ∃! i, (e, j) ∈ ↑(T i)
+def Martin.orderedCount.{u_1, u_2} : {V : Type u_1} → {E : Type u_2} → [Finite V] → Graph V E → ℕ → ℕ :=
+fun {V} {E} [Finite V] H r => Nat.card { T // Martin.Ordered T }
+def Martin.edgeVector.{u_1, u_2} : {V : Type u_1} → {E : Type u_2} → Graph V E → E → ℤ :=
+fun {V} {E} H e => if e ∈ H.edgeSet then 1 else 0
+def Martin.treeVector.{u_1, u_2} : {V : Type u_1} →
+  {E : Type u_2} → [inst : Finite V] → {H : Graph V E} → Martin.Tree H → E → ℤ :=
+fun {V} {E} [Finite V] {H} T e => if e ∈ ↑T then 1 else 0
+def Martin.psi.{u_1, u_2} : {V : Type u_1} → {E : Type u_2} → [Finite V] → [Finite E] → Graph V E → Martin.Laurent E :=
+fun {V} {E} [Finite V] [Finite E] H => ∑ T, AddMonoidAlgebra.single (Martin.edgeVector H - Martin.treeVector T) 1
+def Martin.phi.{u_1, u_2} : {V : Type u_1} → {E : Type u_2} → [Finite V] → [Finite E] → Graph V E → Martin.Laurent E :=
+fun {V} {E} [Finite V] [Finite E] H => Martin.psi H ^ 2 * AddMonoidAlgebra.single (-Martin.edgeVector H) 1
+def Martin.tupleExponent.{u_1, u_2} : {V : Type u_1} →
+  {E : Type u_2} → [inst : Finite V] → {H : Graph V E} → {r : ℕ} → (Fin (2 * r) → Martin.Tree H) → E → ℤ :=
+fun {V} {E} [Finite V] {H} {r} T => r • Martin.edgeVector H - ∑ i, Martin.treeVector (T i)
+@[reducible] def Martin.FreeEdge.{u_1, u_2} : {V : Type u_1} →
+  {E : Type u_2} → (H : Graph V E) → ↑H.edgeSet → Type (max 0 u_2) :=
+fun {V} {E} H e₀ => { e // e ∈ H.edgeSet ∧ e ≠ ↑e₀ }
+def Martin.phiChart.{u_1, u_2} : {V : Type u_1} →
+  {E : Type u_2} →
+    [Finite V] → [Finite E] → (H : Graph V E) → (e₀ : ↑H.edgeSet) → Martin.Laurent (Martin.FreeEdge H e₀) :=
+fun {V} {E} [Finite V] [Finite E] H e₀ => (Martin.chartHom H e₀) (Martin.phi H)
+def Martin.chartParameter.{u_1, u_2} : {V : Type u_1} →
+  {E : Type u_2} → (H : Graph V E) → (e₀ : ↑H.edgeSet) → (Martin.FreeEdge H e₀ → ℝ) → E → ℝ :=
+fun {V} {E} H e₀ x e => if h : e ∈ H.edgeSet ∧ e ≠ ↑e₀ then x ⟨e, h⟩ else 1
+def Martin.regularAt : Martin.PrimeIndex → Subring ℚ :=
+fun p => { carrier := {q | ↑q.den ≠ 0}, mul_mem' := ⋯, one_mem' := ⋯, add_mem' := ⋯, zero_mem' := ⋯, neg_mem' := ⋯ }
+def Martin.Agree : Martin.PrimeIndex → ℚ → ℚ → Prop :=
+fun p a b => ∃ x y, ↑x = a ∧ ↑y = b ∧ (Martin.residue p) x = (Martin.residue p) y
+def Martin.Saddle.steps.{u_1, u_2} : {V : Type u_1} →
+  {E : Type u_2} →
+    [inst : Finite V] → (H : Graph V E) → (e : ↑H.edgeSet) → (Fin (2 * 1) → Martin.Tree H) → Martin.FreeEdge H e → ℤ :=
+fun {V} {E} [Finite V] H e T => (Martin.restrictExponent H e) (Martin.tupleExponent T)
+@[reducible] def Martin.TreePartition.{u_1, u_2} : {V : Type u_1} →
+  {E : Type u_2} → [Finite V] → Graph V E → ℕ → Type (max 0 u_2) :=
+fun {V} {E} [Finite V] G n =>
+  { P //
+    P.card = n ∧
+      (∀ T ∈ P, ResearchAtlas.Atlas0025MartinSequenceCompleteness.IsSpanningTree G T) ∧
+        (↑P).PairwiseDisjoint id ∧ ↑(P.biUnion id) = G.edgeSet }
+def Martin.SplitsFrom : ℕ → (ℕ → ℚ) → (ℕ → ℚ) → Prop :=
+fun N f c =>
+  ∀ (r : ℕ), N ≤ r → ∀ (m : ℕ), ∀ᶠ (p : Martin.PrimeIndex) in Filter.atTop, Martin.Agree p (f (r + ↑p * m)) (f r * c m)
+def Martin.term.{u_1} : {σ : Type u_1} → Martin.Laurent σ → Martin.Laurent σ → ℕ → Polynomial ℚ → ℕ → ℚ :=
+fun {σ} f b k P n => Polynomial.eval (↑n) P * Martin.ct (b * f ^ (n - k))
+def Martin.positiveValues.{u_1, u_2} : {V : Type u_1} →
+  {E : Type u_2} → [Finite V] → [Fintype E] → (H : Graph V E) → ↑H.edgeSet → Set ℝ :=
+fun {V} {E} [Finite V] [Fintype E] H e =>
+  (fun x =>
+      ResearchAtlas.Atlas0025MartinSequenceCompleteness.symanzik H (Martin.chartParameter H e x) ^ 2 / ∏ i, x i) ''
+    {x | ∀ (i : Martin.FreeEdge H e), 0 < x i}
+def Martin.Deletion.Slots.{u_3, u_5, u_7} : {A : Type u_3} →
+  {U : Type u_5} → {I : Type u_7} → (A → U) → (A → I) → Prop :=
+fun {A} {U} {I} s c => Function.Bijective fun e => (s e, c e)
+def Martin.Deletion.EqualEnds.{u_5, u_6, u_7} : {U : Type u_5} →
+  {W : Type u_6} → {I : Type u_7} → (W → U) → (W → U) → Set (W × I) → Prop :=
+fun {U} {W} {I} f g F => (fun z => (f z.1, z.2)) '' F = (fun z => (g z.1, z.2)) '' F
+def Martin.Deletion.Acyclic.{u_3, u_5, u_6, u_7} : {A : Type u_3} →
+  {U : Type u_5} → {W : Type u_6} → {I : Type u_7} → (W → A) → (W → U) → (W → U) → (A → I) → Prop :=
+fun {A} {U} {W} {I} j f g c =>
+  ∀ (F : Set (W × I)), Martin.Deletion.EqualEnds f g F → Martin.Deletion.Forces j c F → F = ∅

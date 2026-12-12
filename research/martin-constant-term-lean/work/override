@@ -1,0 +1,25 @@
+#!/bin/zsh
+# Configure local, read-only dependency roots for a checkout with cached oleans.
+set -eu
+cd "${0:A:h:h}/output"
+mathlib="${1:-$HOME/.local/share/lean/mathlib/v4.37.0-rc1}"
+mathlib="${mathlib:A}"
+cmp lean-toolchain "$mathlib/lean-toolchain"
+while IFS=$'\t' read -r name revision; do
+  repo="$mathlib/.lake/packages/$name"
+  if [[ $name == mathlib ]]; then repo="$mathlib"; fi
+  actual=$(git -C "$repo" rev-parse HEAD)
+  if [[ $actual != $revision ]]; then
+    print -u2 "Revision mismatch for $name"
+    exit 1
+  fi
+  printf '%-18s %s\n' "$name" "$actual"
+done < <(/usr/bin/jq -r '.packages[] | [.name, .rev] | @tsv' lake-manifest.json)
+mkdir -p .lake
+/usr/bin/jq --arg root "$mathlib" '{
+  schemaVersion: "1.2.0",
+  packages: [.packages[] | {
+    name, scope, inherited, configFile, manifestFile, type: "path",
+    dir: (if .name == "mathlib" then $root else ($root + "/.lake/packages/" + .name) end)
+  }]
+}' lake-manifest.json > .lake/package-overrides.json
