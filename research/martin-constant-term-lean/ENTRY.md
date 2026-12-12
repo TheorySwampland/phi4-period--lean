@@ -1,27 +1,38 @@
 # 常数项分组与 Martin 序列
 
+## 结论
+
+**已完成 Lean 审计。** 一般有限异维有理 Laurent 族的带分子、移位和多项式权常数项关系按纯矩整列相等分组后，各组在同一尾段上消去。原始补全图的 Martin 项在任意一个固定同余类上最终相等，即可恢复全部正指标项。任意图表的常数项整列也足以判定这两条原始 Martin 序列是否相等，无须预设图大小相同。
+
+[完整范围](work/RESULT.md) · [35 条最终类型与公理](work/TYPE.md) · [证明映射](work/MAP.md) · [源码](output/Martin.lean) · [独立导入证据](work/verification/README.md) · [上游核对](work/upstream.md) · [本端记录](work/STATE.md)
+
+| 目标 | 直接入口 | 量词边界 |
+| --- | --- | --- |
+| [#8 分组步骤](input/sequence.md#L24-L32) | [constant_term_grouping](output/Martin/Grouping.lean#L52) | 任意有限族，坐标类型随指标变化。移位可为零。结论对所有整列同时成立 |
+| [#25 计数](output/ResearchAtlas/Atlas0025MartinSequenceCompleteness/Definition.lean#L60-L79) | [martin_moments_deletion](output/Martin/Count.lean#L48) · [martin_chart_deletion](output/Martin/Coefficient.lean#L48) | 复制边有标号，树分拆无序。保留 $(2r)!$ 与 $(r!)^{2(|V(G)|-2)}$ |
+| 删点及图表 | [martin_deletion_eq](output/Martin/Deletion.lean#L51) · [chart_deletion_eq](output/Martin/Deletion.lean#L61) | 有限四正则图至少三顶点可换删点。原始图还可换任一实际固定边 |
+| 尾项恢复 | [martin_tail](output/Martin/Tail.lean#L101) · [martin_progression](output/Martin/Arithmetic.lean#L63) | 普通尾段只需每图至少两顶点。单一同余类的加强适用于任意原始补全图及任意删点 |
+| 维数与正极小值 | [dimension_minimum](output/Martin/Dimension.lean#L61) · [martin_iff_chart](output/Martin/Dimension.lean#L126) | 无界多个平方指标的常数项吻合可恢复维数与最小值。恢复整列另有明确条件 |
+| 两题衔接 | [martin_chart_grouping](output/Martin/Bridge.lean#L71) · [martin_rational_relation_field](output/Martin/Scalar.lean#L115) | 带分子图表矩可按真实 Martin 类分组。纯 Martin 序列在零特征有理函数域上的关系等价于同类系数相消 |
+
+**未核验原文动机等式 (2)**。本端未证明普通周期识别、#25 逆向或 #8 一般动机余作用。未将任意无穷集、有限前缀等同于单一同余类的整个尾段。未另建递归 Martin 定义。无对应的独立登记子题，只报 Lean 审计，未运行 Comparator。
+
 ## 任务
 
 ### 形式化目标
 
-对任意有限族、可不同维数的有理多元 Laurent 多项式 $b_i,\Phi_i$、自然数移位 $k_i$ 及 $p_i\in\mathbb Q[X]$，由 $\sum_i p_i(n)\operatorname{CT}(b_i\Phi_i^{n-k_i})$ 最终为零推出按 $m\mapsto\operatorname{CT}(\Phi_i^m)$ 整列相等划分的每一组也最终为零。原文要求 $k_i\ge1$。参见[原文第 10–32 行](input/sequence.md)与[清单](input/assessment.md)。
-
-随后以 [#25 实际定义](output/ResearchAtlas/Atlas0025MartinSequenceCompleteness/Definition.lean)为准，建立有标号边、无序树分拆、常数项之间的计数公式，证明从某项起相等可恢复全部正指标 Martin 项。只处理代数和组合结论。普通实周期、动机等式、一般余作用与 #25 逆向均未纳入。本范围没有独立登记的匹配题目，只作 Lean 审计。
+从 [93779b5e 的原文](input/sequence.md)与[可行性清单](input/assessment.md)出发，先处理一般代数分组，再复用真实 [Definition.lean](output/ResearchAtlas/Atlas0025MartinSequenceCompleteness/Definition.lean) 完成统一计数与尾项恢复。图的维数与正极小值另由有限 Fourier 估计得到。此部分不进入一般代数分组的依赖。全程均为全称证明，未按参数扩表或以算例替代原结论。
 
 ### 已有材料
 
-[输入与版本](input/README.md) · [状态](work/STATE.md) · [独立工程](output/) · [草稿](draft/README.md)。全称结论不按参数扩表。若确需个案，在这里记录用途和停止条件。
+[输入与版本](input/README.md) · [独立工程与恢复](output/README.md) · [状态](work/STATE.md) · [草稿目录](draft/README.md)。原始 Lean 定义 80 行逐字保留。新写 67 个模块共 6,377 行，含注释与导入。234 条公开定理均已核验。所有公开声明的传递公理并集为 `propext`、`Classical.choice`、`Quot.sound`。
 
 ### 资源和权限
 
-* 写入仅限本目录，含临时文件和构建产物。项目、相邻单元、比较仓、共享缓存和文献只读。仅按批提交本目录，保留 Owner 私有同步和并行工作，不推送、不发布。
-* 默认 Home 的原生同模型代理共用 [单文件检查入口](work/check)。优先级为 Ising C、研究、Lean。固定 Lean 4.37.0-rc1，Mathlib 31ce06ea，使用本地 Lake overrides。每次一个目标，单锁、低优先级、单线程，避开全编和重放。
-* 以 Owner 指令、目标完成或本账号实测周余低于 1% 为交接条件。普通进展只在本地记录，定稿或停收报 t147。原题突破、实质阻塞、待处理的跨组依赖才报 t13y，不双发。
-
-## 证明推进
-
-先核查上游与本地源码，复用版本相符的证明。增量构建。禁止额外公理、占位证明、导入占位 Challenge。草稿在 `draft/`，状态与审计在 `work/`。区分已编译、独立导入审计与未完成部分。
+* 写入仅限本单元，含临时文件和构建产物。其他仓库、相邻单元、共享缓存和 sidecar 只读。仅分批提交本目录，保留 Owner 私有同步。未直接推送或发布。
+* 默认 Home 的同模型原生代理共用[单文件检查](work/check)。Ising C 和研究优先。Lean 4.37.0-rc1，Mathlib 31ce06ea。按 [Lake 路径覆盖](work/override) 复用缓存，每次一个实际目标，低优先级单锁单线程，避开全编与大型重放。
+* 普通进展与复核只记本端。定稿或停收交 t147。原题突破、实质阻塞或需处理的跨组依赖才另按 Owner 指定路线报告，不双发。
 
 ## 交付
 
-工程保存在 `output/`。记录依赖恢复、源映射、复用与新增、全称范围及其限制。保留最终 Lean 类型全部参数与假设、实际传递公理、可执行的独立审计。
+正式源码版本 `9a69d8d`。完整 [公开声明索引](work/verification/source.tsv)、[Lean 类型和公理原始输出](work/verification/Audit.log)、[检查汇总](work/verification/summary.json)与[散列](work/verification/SHA256)均在本单元。项目不使用新增公理、占位证明或占位 Challenge。现已完成已授权的离散与常数项目标，无待编译的正式模块。
