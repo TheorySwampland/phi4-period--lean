@@ -21,8 +21,8 @@ esac
 export LEAN_PATH="$(/usr/bin/jq -r '[.packages | reverse | .[].dir + "/.lake/build/lib/lean"] | join(":")' .lake/package-overrides.json):$PWD/.lake/build/lib/lean"
 mkdir -p ../work/.local
 export TMPDIR="$PWD/../work/.local"
-# Only one request from this unit may enter the shared queue at a time.
+# Only one request from this unit runs at a time.
 gate=../work/.local/waiting
 while ! mkdir "$gate" 2>/dev/null; do /bin/sleep 1; done
 trap 'rmdir "$gate"' EXIT
-/usr/bin/lockf -k "$HOME/Project/Research/research-task/.state/lock/lean.lock" /usr/bin/nice -n 12 /usr/bin/env LEAN_NUM_THREADS=1 "$HOME/.elan/bin/lean" "${args[@]}" "$src"
+/usr/bin/nice -n 12 /usr/bin/env LEAN_NUM_THREADS=1 "$HOME/.elan/bin/lean" "${args[@]}" "$src"

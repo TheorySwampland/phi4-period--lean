@@ -39,4 +39,4 @@
 
 ## 旧路径
 
-`input/` 保留读取时的原样，不随路径迁移改写；其中 research-discussion 的 `zoo/lean/` 已撤销，现为 research-task 的 `task/research-swarm/lean/`。`work/verification/SHA256` 中 `work/check` 一行随锁路径改写更新，改写前的清单与脚本用 `git show c3bb23e^:research/martin-constant-term-lean/<文件>` 取回。
+`input/` 保留读取时的原样，不随路径迁移改写；其中 research-discussion 的 `zoo/lean/` 已撤销，现为 research-task 的 `task/research-swarm/lean/`。`work/verification/SHA256` 中 `work/check` 一行随全机锁的撤销更新，验收时的清单与脚本用 `git show c3bb23e^:research/martin-constant-term-lean/<文件>` 取回。
