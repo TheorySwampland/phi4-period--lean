@@ -6,7 +6,7 @@
 
 * 唯一逐字放入工程的外部 Lean 源文件是 [#25 Definition](../output/ResearchAtlas/Atlas0025MartinSequenceCompleteness/Definition.lean)，80 行。其 Git blob 为 `42c8ac75c895d0d90dafd30cecd6c9ed71d1dcc6`。原有七个定义全部保留，包括本端没有比较的实周期。工具链与比较仓 `6075d18f` 相同。私有复用及第三方许可见 [NOTICE](../output/NOTICE.md)。
 * [Mathlib 31ce06ea](https://github.com/leanprover-community/mathlib4/tree/31ce06eaadf4a200c0e1407c5f10953cf606b8f8) 与其八个直接或传递包按 [manifest](../output/lake-manifest.json) 复用本机缓存。主证明调用 [加法幺半群代数的卷积与线性归纳](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Algebra/MonoidAlgebra/Defs.lean)、[系数环同态](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Algebra/MonoidAlgebra/MapDomain.lean)、[分母整除](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Data/Rat/Lemmas.lean#L71-L83)、[素域幂](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/FieldTheory/Finite/Basic.lean#L555-L558)、[多重图的割](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Combinatorics/Graph/Connected/EdgeCut.lean)、有限求和与等势、维数公式、Stirling 下界、三角函数估计和对偶分离。均直接 import，不复制整库。另在检索时的公开 [Mathlib 6b0789bd](https://github.com/leanprover-community/mathlib4/tree/6b0789bdeca4439e9192d3df66ab39fc02d7494d) 查找 Martin、Symanzik、Laurent 常数项与树打包，未找到可直接代入目标的定理。
-* [本仓旧报告和 Lucas 笔记](../input/README.md)提供数学命题与相关论证。相邻工程提供版本与依赖组织的参照。本端以实际 `Definition` 构造双射并证明所有零关系。没有从 sidecar 引入结论。
+* [课题仓旧报告和 Lucas 笔记](../input/README.md)提供数学命题与相关论证。相邻工程提供版本与依赖组织的参照。本端以实际 `Definition` 构造双射并证明所有零关系。没有从 sidecar 引入结论。
 
 ## 常数项
 

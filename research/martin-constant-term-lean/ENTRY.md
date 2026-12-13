@@ -35,8 +35,8 @@
 
 ## 交付
 
-正式源码版本 `9a69d8d`。完整 [公开声明索引](work/verification/source.tsv)、[Lean 类型和公理原始输出](work/verification/Audit.log)、[检查汇总](work/verification/summary.json)与[散列](work/verification/SHA256)均在本单元。项目不使用新增公理、占位证明或占位 Challenge。现已完成已授权的离散与常数项目标，无待编译的正式模块。
+正式源码版本 `5ce0eff`。完整 [公开声明索引](work/verification/source.tsv)、[Lean 类型和公理原始输出](work/verification/Audit.log)、[检查汇总](work/verification/summary.json)与[散列](work/verification/SHA256)均在本单元。项目不使用新增公理、占位证明或占位 Challenge。现已完成已授权的离散与常数项目标，无待编译的正式模块。
 
 ## 旧路径
 
-`input/` 保留读取时的原样，不随路径迁移改写；其中 research-discussion 的 `zoo/lean/` 已撤销，现为 research-task 的 `task/research-swarm/lean/`。`work/verification/SHA256` 中 `work/check` 一行随全机锁的撤销更新，验收时的清单与脚本用 `git show c3bb23e^:research/martin-constant-term-lean/<文件>` 取回。
+`input/` 保留读取时的原样，不随路径迁移改写；其中 research-discussion 的 `zoo/lean/` 已撤销，现为 research-task 的 `task/research-swarm/lean/`。`work/verification/SHA256` 中 `work/check` 一行随全机锁的撤销更新，验收时的清单与脚本用 `git show 315f5e4^:research/martin-constant-term-lean/<文件>` 取回。

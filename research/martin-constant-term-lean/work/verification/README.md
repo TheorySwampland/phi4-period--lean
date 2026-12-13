@@ -1,6 +1,6 @@
 # Lean 审计
 
-**通过。** 2026-12-12 UTC，在 macOS 上使用 elan 的 Lean 4.37.0-rc1，Git 修订 `0b77e12952ad39077d80d8bd6b66d601f225c321`。本单元 Lean 源码版本为 `9a69d8d5be9e5fc4589a7202d1cc44dafc67bfb4`。先分别编译依赖已就绪的文件，再以独立 Lean 进程导入 `Martin`。最后的 [Audit.lean](Audit.lean) 退出码 0，无诊断。[原始输出](Audit.log)首两行由 Lean 打印版本和提交。
+**通过。** 2026-12-12 UTC，在 macOS 上使用 elan 的 Lean 4.37.0-rc1，Git 修订 `0b77e12952ad39077d80d8bd6b66d601f225c321`。本单元 Lean 源码版本为 `5ce0efff5c611809b19b9cdefd62430b4be55d2d`。先分别编译依赖已就绪的文件，再以独立 Lean 进程导入 `Martin`。最后的 [Audit.lean](Audit.lean) 退出码 0，无诊断。[原始输出](Audit.log)首两行由 Lean 打印版本和提交。
 
 | 项目 | 结果 |
 | --- | --- |
