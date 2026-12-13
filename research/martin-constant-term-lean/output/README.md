@@ -29,7 +29,7 @@ work/check ../work/verification/Audit.lean
 
 The original run used the same-version cached Atlas definition and the locally elaborated proof objects. The cache is unnecessary for a fresh build. The module order includes the source for that definition. No other research repository is a build dependency.
 
-On a separate machine without the shared queue, a fresh private checkout with elan, Git, and network access can resolve the pinned packages and build from `output/` using
+On a separate machine, a fresh private checkout with elan, Git, and network access can resolve the pinned packages and build from `output/` using
 
 ```sh
 lake exe cache get
