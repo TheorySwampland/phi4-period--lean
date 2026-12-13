@@ -24,7 +24,7 @@
 [check](../check) 设置 `autoImplicit=false` 与 `relaxedAutoImplicit=false`，在本地对象目录和这九个依赖上逐模块执行。每项实际编译使用的前缀为
 
 ```sh
-/usr/bin/lockf -k /Users/Reiko/Project/Research/research-discussion/zoo/resource/ising.lock /usr/bin/nice -n 12 /usr/bin/env LEAN_NUM_THREADS=1
+/usr/bin/lockf -k $HOME/Project/Research/research-task/.state/lock/lean.lock /usr/bin/nice -n 12 /usr/bin/env LEAN_NUM_THREADS=1
 ```
 
 同端在进入全局队列前也串行化。最终审计的单文件入口为 `work/check ../work/verification/Audit.lean`。Lean 的 `#print axioms` 对导入声明读取导出时记录的依赖数据，见 [CollectAxioms](https://github.com/leanprover/lean4/blob/0b77e12952ad39077d80d8bd6b66d601f225c321/src/Lean/Util/CollectAxioms.lean)。此处不把导入检查称为独立内核重演。
