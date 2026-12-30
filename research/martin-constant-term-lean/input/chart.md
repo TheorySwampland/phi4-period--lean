@@ -1,6 +1,6 @@
 # Graph hypothesis for analytic period recovery
 
-The Laurent polynomial associated with every graph in the specified domain has a strictly convex, coercive logarithm and a full exponent-difference lattice. These are the graph-specific hypotheses needed by the saddle-density recovery route in [recovery](recovery.md).
+The Laurent polynomial associated with every graph in the specified domain has a strictly convex, coercive logarithm and a full exponent-difference lattice. These are the graph-specific hypotheses needed by the saddle-density recovery route in recovery.
 
 ## Laurent representation
 

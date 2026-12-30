@@ -21,7 +21,7 @@
 
 ## Sequence linear independence
 
-An elementary [Lucas independence theorem](../work/lucas-linear-independence.md) now goes beyond pairwise equality. For any fixed \(l,m\), integer Laurent constant terms satisfy
+An elementary [Lucas independence theorem](https://github.com/TheorySwampland/phi4-period/blob/main/research/martin-sequence-completeness/work/lucas-linear-independence.md) now goes beyond pairwise equality. For any fixed \(l,m\), integer Laurent constant terms satisfy
 
 \[
 a(lp+m)\equiv a(l)a(m)\pmod p

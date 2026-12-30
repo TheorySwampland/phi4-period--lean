@@ -1,6 +1,6 @@
 # Lucas linear independence of graph period families
 
-Research date: 2026-11-15. Distinct pure constant-term sequences of integer Laurent polynomials are linearly independent over \(\mathbb Q(n)\), apart from a precisely stated sequence supported only at zero. A factorial-separation argument extends this to distinct raw Martin sequences across all graph sizes. These discrete statements use elementary congruences and the supplied Martin coefficient formula. Applying them to meromorphic graph period families additionally uses the proposed [negative-integer interpolation](mellin-converse.md), whose independent review remains pending. The result constrains a full meromorphic identity; it does not establish linear independence of the numerical physical periods.
+Research date: 2026-11-15. Distinct pure constant-term sequences of integer Laurent polynomials are linearly independent over \(\mathbb Q(n)\), apart from a precisely stated sequence supported only at zero. A factorial-separation argument extends this to distinct raw Martin sequences across all graph sizes. These discrete statements use elementary congruences and the supplied Martin coefficient formula. Applying them to meromorphic graph period families additionally uses the proposed [negative-integer interpolation](https://github.com/TheorySwampland/phi4-period/blob/main/research/martin-sequence-completeness/work/mellin-converse.md), whose independent review remains pending. The result constrains a full meromorphic identity; it does not establish linear independence of the numerical physical periods.
 
 ## Weak Lucas congruence
 
@@ -162,7 +162,7 @@ a_G(r)=\operatorname{CT}
 \tag{7}
 \]
 
-The coefficients \(a_G(r)\) are positive, so the exceptional sequence is absent. Equality of raw Martin sequences determines the graph size by [size recovery](sequence-structure.md), then determines \(a_G\) through (7). Conversely, the pair \((m_G,a_G)\) determines the raw sequence.
+The coefficients \(a_G(r)\) are positive, so the exceptional sequence is absent. Equality of raw Martin sequences determines the graph size by [size recovery](https://github.com/TheorySwampland/phi4-period/blob/main/research/martin-sequence-completeness/work/sequence-structure.md), then determines \(a_G\) through (7). Conversely, the pair \((m_G,a_G)\) determines the raw sequence.
 
 **Corollary.** Distinct full Martin sequences of primitive completed four-regular graphs are eventually \(\mathbb Q(r)\)-linearly independent, even across different graph sizes.
 
@@ -176,7 +176,7 @@ Define the normalized homogeneous family
 J_G(s)=\frac{\Gamma(2s)}{\Gamma(s)^{m_G}}I_G(s).
 \]
 
-The proposed [interpolation theorem](mellin-converse.md) states that \(J_G\) is holomorphic at every nonpositive integer and
+The proposed [interpolation theorem](https://github.com/TheorySwampland/phi4-period/blob/main/research/martin-sequence-completeness/work/mellin-converse.md) states that \(J_G\) is holomorphic at every nonpositive integer and
 
 \[
 J_G(-r)=\frac{\mathcal H_G}{2}M_G(r),\qquad
@@ -184,7 +184,7 @@ J_G(-r)=\frac{\mathcal H_G}{2}M_G(r),\qquad
 \tag{8}
 \]
 
-The Hepp constants \(\mathcal H_G\) are rational. One direct reason is the [tropical integral representation](graph-bridge.md): its support function is rational piecewise linear and coercive. Triangulate its rational polyhedral fan into simplicial cones with rational generators \(v_1,\ldots,v_d\). The integral over such a cone is
+The Hepp constants \(\mathcal H_G\) are rational. One direct reason is the [tropical integral representation](https://github.com/TheorySwampland/phi4-period/blob/main/research/martin-sequence-completeness/work/graph-bridge.md): its support function is rational piecewise linear and coercive. Triangulate its rational polyhedral fan into simplicial cones with rational generators \(v_1,\ldots,v_d\). The integral over such a cone is
 
 \[
 \frac{|\det(v_1,\ldots,v_d)|}
@@ -212,7 +212,7 @@ Meromorphic continuation and (8) permit evaluation at \(s=-r\), yielding
 
 The coefficients are rational polynomials, and the raw Martin sequences belong to distinct classes. Their discrete independence forces every \(\mathcal H_{G_i}P_i=0\), hence every \(P_i=0\). ∎
 
-The existing proposed [recovery equivalence](recovery.md) identifies the full \(J\) families within each full Martin class. With that additional result, all rational-function meromorphic relations among an arbitrary finite graph list are precisely coefficient cancellations within those classes. Without invoking recovery, the representative-family independence theorem above already follows from (8).
+The existing proposed recovery equivalence identifies the full \(J\) families within each full Martin class. With that additional result, all rational-function meromorphic relations among an arbitrary finite graph list are precisely coefficient cancellations within those classes. Without invoking recovery, the representative-family independence theorem above already follows from (8).
 
 ## Coefficient-field strengthening
 
