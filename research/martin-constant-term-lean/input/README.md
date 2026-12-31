@@ -3,13 +3,13 @@
 ## 数学目标
 
 * [分组原文](sequence.md)逐行摘自 [Atlas cache 93779b5e，第 1–32 行](https://github.com/TheorySwampland/research-atlas-cache/blob/93779b5ec0cf929ba22f9e5798d595d3f8bdeb11/problem/0008-phi4-motivic-coaction/attempt/20261211-framed-period-span/sequence.md#L1-L32)。主目标是第 24–32 行至“独立成立”的纯代数分组。末句关于图的正极小值和维数另以有限 Fourier 和证明。动机等式 (2) 未形式化。
-* [评估](assessment.md)保留 2026-12-12 本机清单的 Constant term 段，原件为 Research 下的 `research-discussion/zoo/lean/review/period-feasibility.md`，该路径不受 Git 跟踪。其工量数字是评估值。
+* [评估](assessment.md)保留 2026-12-12 本机清单的 Constant term 段，原件现为 research-task 的 [task/research-swarm/lean/review/period-feasibility.md](https://github.com/ACACIA0047/research-task/blob/main/task/research-swarm/lean/review/period-feasibility.md)。其工量数字是评估值。
 * [计数定义](../output/ResearchAtlas/Atlas0025MartinSequenceCompleteness/Definition.lean)是 [Comparator 6075d18f](https://github.com/ACACIA0047/research-atlas-comparator/blob/6075d18f74b1de0a0e95d4037415c7732f467233/lean/ResearchAtlas/Atlas0025MartinSequenceCompleteness/Definition.lean) 的逐字副本，也是工程实际导入的模块。[#25 原题](https://github.com/ACACIA0047/research-atlas-comparator/blob/6075d18f74b1de0a0e95d4037415c7732f467233/problem/0025-martin-sequence-completeness/statement.md)含实积分的双向等价。[#8 形式化状态](https://github.com/ACACIA0047/research-atlas-comparator/blob/6075d18f74b1de0a0e95d4037415c7732f467233/problem/0008-phi4-motivic-coaction/status.toml)说明缺失的几何定义。本单元没有导入占位 Challenge。
 * 计数约定对应 Panzer–Yeats，[arXiv:2304.05299v2](https://arxiv.org/abs/2304.05299v2)，Theorem 1.3、Corollary 5.18 与 [Corollary 5.20](https://arxiv.org/pdf/2304.05299v2#page=40)。对四正则图，取 Kirchhoff 的树内边表示或题面的 Symanzik 树外边表示，在 $2r$ 次幂的中间对角上计数相同。本单元直接处理树外边。
 
 ## 课题仓既有成果
 
-均取自 phi4-period 仓库 `2796d0a6b1a2daf54a443d3acbfb8a8ffa1cb220`，这些文件是数学输入。摘录内的相对引用以各自原件的路径为基准。
+均取自 phi4-period 仓库 `2796d0a6b1a2daf54a443d3acbfb8a8ffa1cb220`，这些文件是数学输入。摘录内的链接已改为现行地址。
 
 | 本地快照 | 原件 | 用途 |
 | --- | --- | --- |

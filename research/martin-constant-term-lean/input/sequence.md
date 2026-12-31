@@ -21,7 +21,7 @@
 \]
 亦可用在 $0$ 处正则的有理函数作系数，清分母即可。
 
-**分组。** 采用专项审读提示的 Lucas 拆分思路，以下给出带分子与指标系数的推导。固定充分大的 $r$ 和任意 $m\ge0$，取任意充分大素数 $\ell$。代入 $n=r+\ell m$ 后模 $\ell$，利用
+**分组。** 采用[专项审读](https://github.com/ACACIA0047/research-task/blob/main/task/research-swarm/lean/review/martin-update.md)提示的 Lucas 拆分思路，以下给出带分子与指标系数的推导。固定充分大的 $r$ 和任意 $m\ge0$，取任意充分大素数 $\ell$。代入 $n=r+\ell m$ 后模 $\ell$，利用
 \[
  b\Phi^{r-k}(\Phi^m)^\ell\equiv b\Phi^{r-k}\Phi(x^\ell)^m .
 \]
